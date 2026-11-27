@@ -12,13 +12,121 @@
 
 #include "sounds.h"
 
+static const char *soundName(sound_t sound) {
+  static const char *names[ sound_qty ] = {
+    [sound_boot] = "boot", [sound_start] = "start", [sound_launch] = "launch",
+    [sound_hit] = "hit", [sound_game_over] = "game_over", [sound_drain] = "drain",
+    [sound_brian] = "brian", [sound_meg] = "meg", [sound_peter] = "peter",
+    [sound_lois] = "lois", [sound_chris] = "chris", [sound_to_go] = "to_go",
+    [sound_jackpot] = "jackpot", [sound_complete] = "complete",
+    [sound_shoot_again] = "shoot_again", [sound_idle] = "idle",
+    [sound_music_game] = "music_game", [sound_music_chris] = "music_chris",
+    [sound_music_peter] = "music_peter",
+  };
+  return ( sound < sound_qty && names[sound] ) ? names[sound] : "?";
+}
+
+#define MUSIC_TAG  sound_qty   // one music voice, separate from the effect groups
+
+#if defined( RASPBERRY_PICO )
+
+#include "pico/audio.h"
+#include "pico/sound_clips.h"
+
+// mixed, up to AUDIO_VOICES at once. a new clip replaces one still playing
+// from the same group (two hits don't stack), other groups play over each
+// other. clips play from flash.
+
+void soundInit(void) {
+  printf("soundInit()\n");
+  audioInit();
+}
+
+static const sound_clip_t *pick(sound_t sound) {
+  if ( sound >= sound_qty || !sound_groups[sound].count ) {
+    return 0; // no clips built for this one yet
+  }
+  const sound_group_t *g = &sound_groups[sound];
+  return &g->clips[ rand() % g->count ];
+}
+
+void soundPlay(sound_t sound) {
+  const sound_clip_t *c = pick( sound );
+  if ( c ) {
+    printf("sound %s: %s\n", soundName(sound), c->name);
+    audioPlay( sound, c->adpcm, c->count, false );
+  }
+}
+
+void soundCount(int n) {
+  // the to_go clips are in order, "1 to go" first
+  const sound_group_t *g = &sound_groups[ sound_to_go ];
+  if ( n < 1 || n > (int)g->count ) {
+    return;
+  }
+  const sound_clip_t *c = &g->clips[ n - 1 ];
+  printf("sound to_go: %s\n", c->name);
+  audioPlay( sound_to_go, c->adpcm, c->count, false );
+}
+
+void soundMusic(sound_t music) {
+  const sound_clip_t *c = pick( music );
+  if ( !c ) {
+    soundMusicStop();
+    return;
+  }
+  if ( audioPlaying( MUSIC_TAG, c->adpcm ) ) {
+    return; // already on, don't restart it
+  }
+  printf("music %s: %s\n", soundName(music), c->name);
+  audioPlay( MUSIC_TAG, c->adpcm, c->count, true );
+}
+
+void soundMusicStop(void) {
+  audioStopTag( MUSIC_TAG );
+}
+
+void soundStopAll(void) {
+  audioStop();
+}
+
+#else
+
+// desktop: no audio, just say what would play
+
+static sound_t music = sound_qty;
+
 void soundInit(void) {
   printf("soundInit()\n");
 }
 
-void soundEnableMusic(bool enable) { }
-void soundPlay(sound_t sound) { }
-void soundStopAll(void) { }
+void soundPlay(sound_t sound) {
+  printf("sound %s\n", soundName(sound));
+}
+
+void soundCount(int n) {
+  printf("sound %d to go\n", n);
+}
+
+void soundMusic(sound_t m) {
+  if ( m != music ) {
+    music = m;
+    printf("music %s\n", soundName(m));
+  }
+}
+
+void soundMusicStop(void) {
+  if ( music != sound_qty ) {
+    music = sound_qty;
+    printf("music stop\n");
+  }
+}
+
+void soundStopAll(void) {
+  soundMusicStop();
+}
+
+#endif
 
 
 // typedef struct {

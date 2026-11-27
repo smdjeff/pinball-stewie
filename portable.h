@@ -19,10 +19,10 @@
 #define LAMP_SHOOT_AGAIN         10
 #define LED_MATRIX_CLK           11    // MCP23017
 #define GPIO_UNUSED_12           12
-#define GPIO_UNUSED_13           13
+#define AUDIO_I2S_LRCLK          13   // speaker bonnet, pi bcm19 (not yet used)
 #define DISPLAY_SDA              14   // i2c1_sda
-#define DISPLAY_SCL              15   // i2c1_scl
-#define GPIO_UNUSED_16           16
+#define AUDIO_I2S_DIN            15   // speaker bonnet, pi bcm21 (not yet used)
+#define SWITCH_LOIS              16   // pi bcm20, moved off bcm23 for the display
 #define SWITCH_CHRIS_BRIAN       17
 #define SWITCH_BRIAN_CHRIS       18
 #define SWITCH_DRIVE_SIGNAL      19
@@ -33,8 +33,8 @@
 #define GPIO_NA_24               24
 #define PICO_LED                 25   // built in LED
 #define SWITCH_MEG               26  
-#define SWITCH_LOIS              27
-#define GPIO_UNUSED_28           28
+#define DISPLAY_SCL              27   // i2c1_scl, pi bcm23
+#define AUDIO_I2S_BCLK           28   // speaker bonnet, pi bcm18 (not yet used)
 
 // https://github.com/joan2937/pigpio/issues/397
 #define gpioCancelTimer(t) gpioSetTimerFunc(t,PI_MIN_MS,0)

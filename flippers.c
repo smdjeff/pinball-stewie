@@ -7,6 +7,7 @@
 #include "portable.h"
 
 #include "flippers.h"
+#include "switches.h"
 
 #define SOLENOID_ON       1
 #define SOLENOID_OFF      0
@@ -71,6 +72,7 @@ void flippersInit(void) {
     gpioSetPullUpDown( SWITCH_FLIPPER_RIGHT, PI_PUD_UP );
     gpioGlitchFilter( SWITCH_FLIPPER_LEFT, 250 );
     gpioGlitchFilter( SWITCH_FLIPPER_RIGHT, 250 );
+    flippersEnable( false ); // buttons report to the game until it starts
 }
 
 void flippersEnable(bool enable) {
@@ -79,8 +81,9 @@ void flippersEnable(bool enable) {
         gpioSetAlertFunc( SWITCH_FLIPPER_RIGHT, switchRightCallback );
         gpioSetAlertFunc( SWITCH_FLIPPER_LEFT, switchLeftCallback );
     } else {
-        gpioSetAlertFunc( SWITCH_FLIPPER_RIGHT, NULL );
-        gpioSetAlertFunc( SWITCH_FLIPPER_LEFT, NULL );
+        // no flipping, but the game still hears the buttons (idle sounds)
+        gpioSetAlertFunc( SWITCH_FLIPPER_RIGHT, switchesAlert );
+        gpioSetAlertFunc( SWITCH_FLIPPER_LEFT, switchesAlert );
         gpioCancelTimer( TIMER_LEFT_FLIP );
         gpioCancelTimer( TIMER_RIGHT_FLIP );
         gpioWrite( SOLENOID_FLIPPER_LEFT, SOLENOID_OFF );

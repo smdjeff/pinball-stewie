@@ -44,10 +44,10 @@ The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pic
 | 10 | 5 | 29 | fet lamp shoot again |
 | 11 | 6 | 31 | playfield lamp matrix clock |
 | 12 | 13 | 33 |  |
-| 13 | 19 | 35 | (was audio pcm fs on the Pi Zero) |
+| 13 | 19 | 35 | audio i2s lrclk, speaker bonnet (not yet used) |
 | 14 | 26 | 37 | i2c1 sda, is31fl3731 display |
-| 15 | 21 | 40 | i2c1 scl, is31fl3731 display (was audio pcm dout) |
-| 16 | 20 | 38 |  |
+| 15 | 21 | 40 | audio i2s data, speaker bonnet (not yet used) |
+| 16 | 20 | 38 | switch lois |
 | 17 | 16 | 36 | switch chris_brian (opto) |
 | 18 | 12 | 32 | switch brian_chris (opto) |
 | 19 | 7 ce1 | 26 | switch drive signal (common, held low) |
@@ -56,8 +56,8 @@ The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pic
 | 22 | 25 | 22 | switch peter |
 | 25 | - | - | built-in LED |
 | 26 | 24 | 18 | switch meg |
-| 27 | 23 | 16 | switch lois |
-| 28 | 18 | 12 | (was audio pcm clk on the Pi Zero) |
+| 27 | 23 | 16 | i2c1 scl, is31fl3731 display |
+| 28 | 18 | 12 | audio i2s bclk, speaker bonnet (not yet used) |
 | - | 0 / 1 | 27 / 28 | not connected on the adapter |
 | -  | -       | mcp23017 GPA0 | lamp matrix data D0 (row select, inverted, in the first byte) |
 | -  | -       | mcp23017 GPA1 | lamp matrix data D1 (row select, inverted, in the first byte) |
@@ -73,7 +73,7 @@ Two I2C buses: i2c0 for the MCP23017 (the bonnet hardwires it to the Pi's SDA/SC
 
 The playfield lamp matrix is the Stern shift register board (Family Guy manual p.142). Each refresh ([`stewie-lamps.c`](stewie-lamps.c)) writes four bytes on MCP23017 port A, latching each one with a pulse on GPIO 11: the row select byte, then the column data bytes for chris/lois, peter, and brian/meg. The two rows alternate every 10 ms.
 
-Header pin 40 (Pi BCM21) was the speaker bonnet's PCM data on the Pi Zero; it is now the display's SCL, so the audio port will need different pins.
+The speaker bonnet keeps its Pi Zero pins (BCM18/19/21). To make room on its own i2c1 bus, the display's SCL moved from BCM21 to BCM23, and the Lois switch moved from BCM23 to BCM20.
 
 ## Building
 

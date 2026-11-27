@@ -13,6 +13,9 @@
 
 void switchesInit(void);
 void switchesDrive(void);
+// gpio alert that queues the change for switchesDrive(). the flippers use it
+// between games, so the game can still see the buttons.
+void switchesAlert(int gpio, int level, uint32_t tick);
 bool switchClosed(int gpio);
 const char* switchName(int gpio);
 

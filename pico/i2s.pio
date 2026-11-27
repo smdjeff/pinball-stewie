@@ -1,0 +1,30 @@
+; i2s output for the adafruit speaker bonnet (max98357, 16 bit, 32 bclk/frame)
+;
+; the adapter puts the bonnet's pins on non-consecutive pico pins (bclk GP28,
+; lrclk GP13, din GP15), so the usual 2 pin side-set (bclk+lrclk) can't be
+; used. bclk is the side-set, din is the out pin, lrclk is the set pin.
+;
+; each bit is 4 cycles: 2 with bclk low (data changes), 2 high (amp samples).
+; lrclk changes in the low half of the previous word's lsb, one cycle after
+; the data, which is standard i2s.
+;
+; feed it 32 bit words, left in the top half. a 16 bit dma write into the
+; fifo is replicated across both halves, so mono samples play on both
+; speakers with no extra work. y must be preloaded with 14.
+
+.program i2s_split
+.side_set 1
+
+left_loop:
+    out pins, 1         side 0 [1]
+    jmp x-- left_loop   side 1 [1]
+    out pins, 1         side 0      ; left lsb
+    set pins, 1         side 0      ; lrclk -> right
+    mov x, y            side 1 [1]
+right_loop:
+    out pins, 1         side 0 [1]
+    jmp x-- right_loop  side 1 [1]
+    out pins, 1         side 0      ; right lsb
+    set pins, 0         side 0      ; lrclk -> left
+public entry_point:
+    mov x, y            side 1 [1]

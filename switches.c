@@ -39,7 +39,7 @@ static switchEvent_t queue[ QUEUE_SIZE ];
 static volatile uint8_t head = 0;
 static volatile uint8_t tail = 0;
 
-static void switchCallback(int gpio, int level, uint32_t tick) {
+void switchesAlert(int gpio, int level, uint32_t tick) {
     // interrupt context on the pico: queue it and get out
     uint8_t next = (head + 1) % QUEUE_SIZE;
     if ( next == tail ) {
@@ -94,7 +94,7 @@ void switchesInit(void) {
         gpioSetMode( gpio, PI_INPUT );
         gpioSetPullUpDown( gpio, PI_PUD_UP );
         gpioGlitchFilter( gpio, 3000 ); // mechanical: steady 3 ms before it counts
-        gpioSetAlertFunc( gpio, switchCallback );
+        gpioSetAlertFunc( gpio, switchesAlert );
     }
     gpioGlitchFilter( SWITCH_SHOOTER, 5000 );
     // the loop optos don't bounce, and a fast ball only blocks them briefly

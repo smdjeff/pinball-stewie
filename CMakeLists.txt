@@ -12,6 +12,7 @@ pico_sdk_init()
 
 add_executable(${PROJECT_NAME}
     pico/portable.c
+    pico/audio.c
     main.c
     display.c
     flippers.c
@@ -25,12 +26,27 @@ add_executable(${PROJECT_NAME}
     timers.c
 )
 
+# sound clips: resampled from sounds/*.wav (not in git) into flash
+set(SOUND_CLIPS_C ${CMAKE_CURRENT_BINARY_DIR}/sound_clips.c)
+file(GLOB SOUND_WAVS ${CMAKE_CURRENT_LIST_DIR}/sounds/*.wav)
+add_custom_command(
+    OUTPUT ${SOUND_CLIPS_C}
+    COMMAND python3 ${CMAKE_CURRENT_LIST_DIR}/tools/mksounds.py ${CMAKE_CURRENT_LIST_DIR}/sounds ${SOUND_CLIPS_C}
+    DEPENDS ${CMAKE_CURRENT_LIST_DIR}/tools/mksounds.py ${SOUND_WAVS}
+)
+target_sources(${PROJECT_NAME} PRIVATE ${SOUND_CLIPS_C})
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/pico)
+
+pico_generate_pio_header(${PROJECT_NAME} ${CMAKE_CURRENT_LIST_DIR}/pico/i2s.pio)
+
 pico_add_extra_outputs(${PROJECT_NAME})
 
 target_link_libraries(${PROJECT_NAME} 
     pico_stdlib
     hardware_pwm
     hardware_i2c
+    hardware_pio
+    hardware_dma
 )
 
 # switch to USB CDC (USB serial)

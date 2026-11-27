@@ -30,6 +30,7 @@
 #define LOOP_TIMEOUT_MS    1000   // both loop optos must trip within this
 #define SHOOTER_PULSE_MS    100
 #define AUTO_PLUNGE_MS     1000
+#define IDLE_QUIET_MS     60000   // flipper between games: talk if none this long
 
 static bool gameIsOn = false;
 static uint8_t ballInPlay = 0;
@@ -76,6 +77,14 @@ static void drawColumns(void) {
 static void clearColumns(void) {
     memset( lit, 0x00, sizeof(lit) );
     ledMatrixClear();
+}
+
+static int columnsToGo(void) {
+    int n = 0;
+    for (int s=0; s<SHOT_QTY; s++) {
+        if ( lit[s] != fullColumn(s) ) n++;
+    }
+    return n;
 }
 
 static bool allColumnsFull(void) {
@@ -204,6 +213,11 @@ static void modeBegin(gameMode m) {
         displayMessage( titles[mode] );
     }
 
+    // chris has his theme, peter's 30 s timer gets the timed event music,
+    // everything else the main theme
+    soundMusic( mode == MODE_CHRIS ? sound_music_chris :
+                mode == MODE_PETER ? sound_music_peter : sound_music_game );
+
     switch ( mode ) {
         case MODE_START:
             setTimer( MODE_TMR, START_CYCLE_MS, 0 );
@@ -255,17 +269,36 @@ static void modeTimer(timerEvent id, uint16_t data) {
 }
 
 // regular play: each hit lights the next lamp in the column, a full column
-// scores a bonus and blinks
-static void regularShot(shot_t s) {
-    lit[s] = (lit[s] << 1) | 0x01;
-    if ( lit[s] >= fullColumn(s) ) {
-        lit[s] = fullColumn(s);
-        soundPlay( shots[s].sound );
-        increaseScore( SCORE_COLUMN );
+// scores a bonus and blinks. returns true when this hit filled the column.
+// the character speaks unless the caller has its own callout.
+static bool regularShot(shot_t s, bool speak) {
+    bool filled = false;
+    if ( lit[s] == fullColumn(s) ) {
+        increaseScore( SCORE_HIT ); // already full
     } else {
-        increaseScore( SCORE_HIT );
+        lit[s] = (lit[s] << 1) | 0x01;
+        if ( lit[s] >= fullColumn(s) ) {
+            lit[s] = fullColumn(s);
+            filled = true;
+            if ( speak ) soundPlay( shots[s].sound );
+            increaseScore( SCORE_COLUMN );
+        } else {
+            increaseScore( SCORE_HIT );
+        }
     }
     drawColumns();
+    return filled;
+}
+
+// a column (peter) or family member (meg) done: "n to go", or the jackpot
+static void callout(void) {
+    int n = columnsToGo();
+    if ( n ) {
+        soundCount( n );
+    } else {
+        soundPlay( sound_jackpot );
+        soundPlay( sound_complete );
+    }
 }
 
 static void shot(shot_t s) {
@@ -280,7 +313,9 @@ static void shot(shot_t s) {
             break;
 
         case MODE_PETER:
-            regularShot( s );
+            if ( regularShot( s, false ) ) {
+                callout();
+            }
             if ( allColumnsFull() ) {
                 printf("peter: all lamps\n");
                 displayAnimation( ANIM_STEWIE, 1 );
@@ -293,7 +328,7 @@ static void shot(shot_t s) {
         case MODE_MEG:
             if ( lit[s] != fullColumn(s) ) {
                 lit[s] = fullColumn(s);
-                soundPlay( shots[s].sound );
+                callout();
                 increaseScore( SCORE_COLUMN );
                 drawColumns();
                 if ( allColumnsFull() ) {
@@ -323,7 +358,7 @@ static void shot(shot_t s) {
         case MODE_LOIS:   // TODO flipper energy
         case MODE_BRIAN:  // TODO quick draw
         default:
-            regularShot( s );
+            regularShot( s, true );
             if ( lit[s] == fullColumn(s) ) {
                 lit[s] = 0;
                 lampsBlink( shots[s].blink );
@@ -450,7 +485,7 @@ static void drain(void) {
     printf("drain (%s mode)\n", modeName(mode));
     if ( mode == MODE_PETER ) {
         // peter mode: drains auto plunge, the ball isn't lost
-        soundPlay( sound_drain );
+        soundPlay( sound_shoot_again );
         setTimer( GAME_TMR, 10, GAME_BALL_AGAIN );
     } else {
         // every other mode ends when the ball drains
@@ -458,8 +493,26 @@ static void drain(void) {
     }
 }
 
+// like cabin fever: between games a flipper press gets a random line, unless
+// the buttons were pressed in the last minute (so mashing them stays quiet)
+static uint32_t lastFlipper = 0;
+
+static void idleFlipper(void) {
+    uint32_t now = getSysTime();
+    static bool pressed = false;
+    if ( !pressed || (uint32_t)(now - lastFlipper) >= IDLE_QUIET_MS ) {
+        soundPlay( sound_idle );
+    }
+    pressed = true;
+    lastFlipper = now;
+}
+
 void gameSwitch(int gpio, bool closed) {
     if ( !gameIsOn ) {
+        if ( ( gpio == SWITCH_FLIPPER_LEFT || gpio == SWITCH_FLIPPER_RIGHT ) && closed ) {
+            idleFlipper();
+            return;
+        }
         if ( gpio == SWITCH_START && closed ) {
             gameStart();
             launch(); // the start press also launches the first ball
@@ -522,6 +575,8 @@ void gameStop(void) {
     lampsBlink( blink_none );
     gpioWrite( LAMP_PLAYFIELD, LAMP_OFF );
     flippersEnable( false );
+    lastFlipper = getSysTime(); // they were flipping all game, stay quiet a minute
+    soundMusicStop();
     displayAttract( "Damn" ); // then the final score, messages and animations
     attractStart();
 }

@@ -16,13 +16,27 @@ typedef enum {
     sound_meg,
     sound_peter,
     sound_lois,
-    sound_chris
+    sound_chris,
+    sound_to_go,        // "1 to go" .. "5 to go", see soundCount()
+    sound_jackpot,
+    sound_complete,     // completion music, with the jackpot
+    sound_shoot_again,
+    sound_idle,         // flipper pressed between games
+    // music, played looping with soundMusic()
+    sound_music_game,
+    sound_music_chris,
+    sound_music_peter,
+    sound_qty
 } sound_t;
-    
+
 void soundInit(void);
-void soundEnableMusic(bool enable);
 void soundPlay(sound_t sound);
+// "n to go" callout, 1..5
+void soundCount(int n);
+// loop a music track under the other sounds. asking for the track that's
+// already playing leaves it alone, so it doesn't restart.
+void soundMusic(sound_t music);
+void soundMusicStop(void);
 void soundStopAll(void);
 
 #endif // _SOUNDS_H_
-
