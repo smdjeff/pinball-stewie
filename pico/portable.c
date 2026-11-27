@@ -9,6 +9,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "hardware/pwm.h"
+#include "hardware/clocks.h"
 #include "hardware/i2c.h"
 #include "hardware/sync.h"
 #include "hardware/watchdog.h"
@@ -205,14 +206,33 @@ int gpioPWM(unsigned gpio, unsigned dutycycle) {
     return 0; 
 }
 
+// pigpio style 0..255 duty, so the counter wraps at 255 and the clock divider
+// sets the frequency. without a divider it ran at sys clock / 256 (~488 kHz
+// at 125 MHz), far too fast for the gpio driven flipper fets.
+#define PWM_WRAP 255
+
 int gpioSetPWMfrequency(unsigned gpio, unsigned frequency) {
-    pwm_set_wrap( pwm_gpio_to_slice_num( gpio ), 255);
-    pwm_set_enabled( pwm_gpio_to_slice_num( gpio ), true );
+    uint slice = pwm_gpio_to_slice_num( gpio );
+    if ( !frequency ) {
+        return -1;
+    }
+    float div = (float)clock_get_hz( clk_sys ) / ( (float)frequency * (PWM_WRAP + 1) );
+    if ( div < 1.0f ) div = 1.0f;
+    if ( div > 255.0f ) div = 255.0f; // 8.4 fractional divider max
+    pwm_set_clkdiv( slice, div );
+    pwm_set_wrap( slice, PWM_WRAP );
+    pwm_set_enabled( slice, true );
     return 0;
 }
 
 int gpioGetPWMfrequency(unsigned gpio) {
-    return 0;
+    uint slice = pwm_gpio_to_slice_num( gpio );
+    // CSR divider is 8.4 fixed point
+    uint32_t div16 = pwm_hw->slice[ slice ].div;
+    if ( !div16 ) {
+        return 0;
+    }
+    return (int)( ( (uint64_t)clock_get_hz( clk_sys ) * 16 ) / ( (uint64_t)div16 * (PWM_WRAP + 1) ) );
 }
 
 int gpioCfgClock(unsigned micros, unsigned peripheral, unsigned source) {
