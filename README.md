@@ -1,5 +1,5 @@
 # stewie-pinball
-Stewie mini pinball machine as a WiFi connected stand-alone desktop toy. 
+Stewie mini pinball machine as a stand-alone desktop toy, driven by a Raspberry Pi Pico. 
 
 https://sternpinball.com/game/family-guy/
 
@@ -17,46 +17,87 @@ https://youtu.be/de2w1HFm3PM
 </table>
 
 ## Hardware
-* Raspberry [Pi Zero W](https://www.raspberrypi.org/products/raspberry-pi-zero-w/)
-* I2C MCP23017 [Adafruit GPIO Expander](https://learn.adafruit.com/gpio-expander-bonnet)
-* I2C 17x7 LED matrix with PWM IS31FL3731 [PiMoroni ScrollPhatHD](https://shop.pimoroni.com/products/scroll-phat-hd)
-* PCM 3W DAC MAX98357 [Adafruit Stereo Speaker Bonnet](https://www.adafruit.com/product/3346)
+* Raspberry [Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) (RP2040) — main controller
+* I2C MCP23017 [Adafruit GPIO Expander](https://learn.adafruit.com/gpio-expander-bonnet) — playfield lamp matrix
+* I2C 17x7 LED matrix with PWM IS31FL3731 [PiMoroni ScrollPhatHD](https://shop.pimoroni.com/products/scroll-phat-hd) — score display
+* PCM 3W DAC MAX98357 [Adafruit Stereo Speaker Bonnet](https://www.adafruit.com/product/3346) — sound (not yet ported to Pico, see below)
 * Solenoid and lamp MOSFETs [IRLB8721](https://cdn-shop.adafruit.com/datasheets/irlb8721pbf.pdf)
 
-### Pin usage
+### Pico pin usage
+Source of truth is [`portable.h`](portable.h).
 
-| GPIO | Description | Usage |
-| ---- | ----------- | ----- |
-|    0 | ee_sda2     | reserved |
-|    1 | ee_scl2     | reserved |
-|    2 | i2c_sda     | mcp23017_sda + is21fl371_sda |
-|    3 | i2c_scl     | mcp23017_scl + is21fl371_scl |
-|    4 | gpclk0      | fet solenoid flipper left |
-|    5 | gpclk1      | fet lamp shoot again |
-|    6 | gpclk2      | playfield led clock |
-|    7 | spi0_ce1    | switch drive_signal |
-|    8 | spi0_ce0    | switch shooter |
-|    9 | spi0_miso   | switch flipper right |
-|   10 | spi0_mosi   | switch start |
-|   11 | spi0_clk    | switch flipper left |
-|   12 | pwm_0       | switch brian_chris |
-|   13 | pwm_1       | |
-|   14 | txd         | |
-|   15 | rxd         | |
-|   16 | spi1_ce2    | switch chris_brian |
-|   17 | spi1_ce1    | fet solenoid flipper right |
-|   18 | spi1_ce0    | |
-|   19 | pmc_fs      | audio bonnet pcm fs |
-|   20 | pmc_din     | |
-|   21 | pmc_dout    | audio bonnet pcm dout |
-|   22 | sdio_clk    | fet lamp playfield gi |
-|   23 | sdio_cmd    | switch lois |
-|   24 | sdio_dat0   | switch meg |
-|   24 | pmc_clk     | audio pcm clk |
-|   25 | sdio_dat1   | switch peter |
-|   26 | sdio_dat2   | |
-|   27 | sdio_dat3   | fet solenoid shooter |
-    
+| GPIO | Function  | Usage |
+| ---- | --------- | ----- |
+|    0 | uart0_tx  | serial tx |
+|    1 | uart0_rx  | serial rx |
+|    2 |           | switch flipper left |
+|    3 |           | switch start |
+|    4 |           | switch flipper right |
+|    5 |           | switch shooter |
+|    6 |           | fet solenoid flipper left |
+|    7 |           | fet solenoid flipper right |
+|    8 |           | fet solenoid shooter |
+|    9 |           | fet lamp playfield gi |
+|   10 |           | fet lamp shoot again |
+|   11 |           | playfield led matrix clock (mcp23017) |
+|   12 |           | |
+|   13 |           | |
+|   14 | i2c1_sda  | is31fl3731 display sda |
+|   15 | i2c1_scl  | is31fl3731 display scl |
+|   16 |           | |
+|   17 |           | switch chris_brian |
+|   18 |           | switch brian_chris |
+|   19 |           | switch drive_signal |
+|   20 | i2c0_sda  | mcp23017 sda (addr 0x20) |
+|   21 | i2c0_scl  | mcp23017 scl |
+|   22 |           | switch peter |
+|   25 | led       | built-in LED |
+|   26 |           | switch meg |
+|   27 |           | switch lois |
+|   28 |           | |
+
+## Building
+
+### Pi Pico (primary target)
+Requires the [Pico SDK](https://github.com/raspberrypi/pico-sdk).
+
+```
+export PICO_SDK_PATH=/path/to/pico-sdk
+mkdir build && cd build
+cmake ..
+make
+```
+
+Copy `build/stewie.uf2` to the Pico while holding BOOTSEL. Console output is on USB CDC serial.
+
+### Desktop (simulation)
+`make && ./stewie` on a non-Pi host builds against [`linux/portable.c`](linux/portable.c), a single threaded simulation driven from the keyboard (or a piped script):
+
+| Key | Switch |
+| --- | ------ |
+| `s` | start button (also launches the ball) |
+| `d` | ball drains into the shooter lane |
+| `l` `m` `p` | Lois, Meg, Peter shots |
+| `b` `c` | Brian, Chris loop (the two optos in each order) |
+| `z` `x` | left, right flipper |
+| `k` | toggle a stuck shooter, to test launch retries |
+| `.` | pause 500 ms (scripts) |
+| `q` | quit |
+
+e.g. `printf 's......p.l.m.d....' | ./stewie`
+
+### Software design
+`portable.h` is a small pigpio-compatible API, so the same game code runs on the Pico ([`pico/portable.c`](pico/portable.c)), desktop, or a full Raspberry Pi. Pico timer callbacks run in interrupt context, so the real work happens in a deferred service routine (`deferredTimers()`) in the main loop.
+
+The game layer follows [Cabin Fever](https://github.com/smdjeff/pinball-cabin-fever): only time critical work (flippers, switch debounce, lamp matrix refresh) happens in interrupt/timer context, everything else runs from the main loop.
+* [`timers.c`](timers.c) named game event timers with callbacks, e.g. `setTimer( GAME_TMR, 2000, GAME_BALL_CHECK )`.
+* [`switches.c`](switches.c) playfield switch changes are queued by the gpio alert and handed to the game by `switchesDrive()`.
+* [`game.c`](game.c) game flow (start, next ball, drain, game over), ball launch with up to 3 retries if the ball doesn't leave the shooter lane, shot scoring and the play modes.
+
+Sound is not implemented on the Pico yet. The old Linux build piped audio to a player via `popen`; the Pico will need an I2S driver (PIO) for the MAX98357.
+
+## Legacy: Raspberry Pi Zero W
+The game originally ran on a Pi Zero W using the real pigpio library, with ZeroMQ between the game and the Python display server. That setup is still in the tree but is no longer the main target: [`setup.txt`](setup.txt), [`display-server.py`](display-server.py), [`stewie.service`](stewie.service), [`stewie-display.service`](stewie-display.service), and the `RASPBERRY` path in the `makefile`. The Pi Zero pin map is in this README's git history.
 
 ## Game operation
 There are only 5 shots and each shot has a corresponding switch. The Peter and Brian shots share a loop so the sequence of the two opto switches triggering determines which shot is taken. Besides these switches, the only other input to game play is time. Outputs include all 22 playfield lamps and the LED display.
@@ -64,8 +105,10 @@ There are only 5 shots and each shot has a corresponding switch. The Peter and B
 ### Attract mode
 All 22 playfield lamps are strobbed in various *attractive* sequences. 
 
+Implemented: start, Peter, Meg and Chris. Lois and Brian modes are still regular play (each hit lights the next lamp in the column) until flipper power control and the quick draw are written.
+
 ### Start mode
-When the game is first started each shot is lit in sequence. Which ever is hit selects the play mode.
+At the start of each ball each shot is lit in sequence. Which ever is hit selects the play mode.
 
 ### Peter mode
 

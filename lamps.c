@@ -92,14 +92,14 @@ void lampsBlink( blinks_t blink ) {
             break;
         case blink_shoot_again:
             gpioWrite( LAMP_SHOOT_AGAIN, LAMP_ON );
-            assert( gpioSetTimerFunc( TIMER_BLINK, 200, blinkCallback ) == 0 );
+            gpioSetTimerFunc( TIMER_BLINK, 200, blinkCallback ); // not in assert(), -DNDEBUG (pico release) removes the call
             break;
         case blink_brian:
         case blink_meg:
         case blink_peter:
         case blink_lois:
         case blink_chris:
-            assert( gpioSetTimerFunc( TIMER_BLINK, 100, blinkCallback ) == 0 );
+            gpioSetTimerFunc( TIMER_BLINK, 100, blinkCallback ); // not in assert(), -DNDEBUG (pico release) removes the call
             break;
     }
 }

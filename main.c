@@ -5,6 +5,7 @@
 #include <sys/time.h>
 #include <assert.h>
 #include <unistd.h>
+#include <time.h>
 #include "portable.h"
 
 #include "stewie-lamps.h"
@@ -14,6 +15,7 @@
 #include "display.h"
 #include "sounds.h" 
 #include "game.h"
+#include "timers.h"
     
 
 volatile bool killed = false;
@@ -45,9 +47,13 @@ int main(int argc, char *argv[]) {
 
     //// run
     signal(SIGINT, intHandler);
+    // like cabin fever, only time critical work (flippers, debounce, lamp
+    // matrix refresh) happens in timer/interrupt context. game logic runs here.
     while ( !killed ) {
         usleep(1);
-        deferredTimers();
+        deferredTimers();   // portable.h hardware timer callbacks
+        switchesDrive();    // queued playfield switch changes -> game
+        driveTimers();      // game event timers
         fflush(stdout);
     }
 

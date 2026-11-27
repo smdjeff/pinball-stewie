@@ -22,6 +22,7 @@ add_executable(${PROJECT_NAME}
     is31fl3731.c
     stewie-lamps.c
     switches.c
+    timers.c
 )
 
 pico_add_extra_outputs(${PROJECT_NAME})
@@ -35,3 +36,9 @@ target_link_libraries(${PROJECT_NAME}
 # switch to USB CDC (USB serial)
 pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
+
+# flash over USB without BOOTSEL (needs the running firmware to have USB stdio)
+add_custom_target(flash
+    COMMAND picotool load -f -x $<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.uf2
+    DEPENDS ${PROJECT_NAME}
+)

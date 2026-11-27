@@ -36,14 +36,14 @@
 
 // https://github.com/joan2937/pigpio/issues/397
 #define gpioCancelTimer(t) gpioSetTimerFunc(t,PI_MIN_MS,0)
-#define deferredTimers()    do {} while(0)
+#define deferredTimers()    do {} while(0) // real pigpio runs timers in its own threads
 
 #define TIMER_LEFT_FLIP     0
 #define TIMER_RIGHT_FLIP    1
 #define TIMER_MATRIX        2
 #define TIMER_BLINK         3
-#define TIMER_ATTRACT       4
-#define TIMER_SHOOTER       5
+#define TIMER_4             4   // free (attract moved to timers.c)
+#define TIMER_5             5   // free (shooter moved to timers.c)
 #define TIMER_6             6
 #define TIMER_7             7
 #define TIMER_8             8
@@ -72,13 +72,14 @@
     // we're using a local compliant glue layer
     // desktop or pico
 
+    // pico and desktop timer callbacks are run from the main loop
+    #undef deferredTimers
+    void deferredTimers(void);
+
     #if defined( RASPBERRY_PICO )
 
         #include "pico/stdlib.h" // defs RASPBERRYPI_PICO
         void haltPico(void);
-
-        #undef deferredTimers
-        void deferredTimers(void);
 
     #endif
 
@@ -96,6 +97,7 @@
     typedef void (*gpioAlertFunc_t)    (int gpio, int level, uint32_t tick);
     typedef void *(gpioThreadFunc_t)   (void*);
 
+    uint32_t gpioTick(void); // microseconds since boot, wraps
     int gpioCfgClock(unsigned micros, unsigned peripheral, unsigned source);
     int gpioInitialise(void);
     void* gpioStartThread(gpioThreadFunc_t f, void *userdata);

@@ -29,6 +29,11 @@ void haltPico(void) {
     
 int usleep(useconds_t usec) {
     busy_wait_us( usec );
+    return 0;
+}
+
+uint32_t gpioTick(void) {
+    return time_us_32();
 }
 
 int gpioInitialise(void) { 
@@ -69,13 +74,18 @@ int gpioSetTimerFunc(unsigned id, unsigned millis, gpioTimerFunc_t f) {
     assert( id < sizeof(dsrTimers)/sizeof(dsrTimers[0]) );
     dsrTimer_t *dt = &dsrTimers[id];
     repeating_timer_t *t = &(dt->timer);
+    // re-arming an active timer used to add a second alarm on the same struct
+    cancel_repeating_timer( t );
+    dt->fire = false;
     if ( millis ) {
       dt->callback = f;
       success = add_repeating_timer_ms( millis, repeating_timer_callback, dt/*userdata*/, t );
-      printf("add_repeating_timer_ms:%d %d %d %d %p\n", success, id, millis, t->alarm_id, dt->callback);
+      // no printf here: the flipper alerts call this from interrupt context,
+      // and pico stdio can block there for up to a second on its mutex
+
     } else {
-      printf("cancel_repeating_timer:%d %d\n", id, t->alarm_id);
-      success = cancel_repeating_timer( t );
+      dt->callback = 0;
+      success = true;
     }
     return (success == true)? 0 : 1; // error = 0 == success
 }
@@ -85,6 +95,7 @@ typedef struct {
     uint32_t events;
     uint steady;
     uint gpio;
+    int last;               // last level reported
     gpioAlertFunc_t callback;
 } glitch_t;
 static glitch_t glitches[32] = {0,};
@@ -98,18 +109,16 @@ int64_t alarm_callback(alarm_id_t id, void *user_data) {
     glitch_t* glitch = user_data;
     glitch->id = 0;
     if ( glitch->callback ) {
-        int level = -1;
-        if ( glitch->events & PICO_GPIO_EVENT_EDGE_HIGH ) {
-            if ( gpio_get( glitch->gpio ) != 0 ) {
-                level = RISING_EDGE;
-            }
+        // pigpio alert semantics: level is the new pin state, 0 = low, 1 = high.
+        // (this used to pass RISING_EDGE/FALLING_EDGE, which are 0/1 the other
+        // way round, so pulled-up switches looked released when pressed.)
+        // and like pigpio's glitch filter, only report a change. a bounce that
+        // settles back where it was used to be reported again (closed twice).
+        int level = gpio_get( glitch->gpio ) ? 1 : 0;
+        if ( level != glitch->last ) {
+            glitch->last = level;
+            glitch->callback( glitch->gpio, level, time_us_32() );
         }
-        if ( glitch->events & PICO_GPIO_EVENT_EDGE_LOW ) {
-            if ( gpio_get( glitch->gpio ) == 0 ) {
-                level = FALLING_EDGE;
-            }
-        }
-        glitch->callback( glitch->gpio, level, 0/*tick*/ );
     }
     return 0; //no auto-reschedule
 }
@@ -117,12 +126,16 @@ int64_t alarm_callback(alarm_id_t id, void *user_data) {
 void gpio_callback(uint gpio, uint32_t events) {
     glitch_t* glitch = &glitches[gpio];
     glitch->events = events;
-    if ( glitch->id > 0 ) {
-        bool success = cancel_alarm( glitch->id );
-        assert( success );
+    if ( !glitch->callback ) {
+        return; // alert disabled (e.g. flippers between games)
     }
-    glitch->id = add_alarm_in_us( glitch->steady, alarm_callback, &glitches[gpio]/*user_data*/, true/*fire_if_past*/ );
-    assert ( glitch->id > 0 );
+    if ( glitch->id > 0 ) {
+        cancel_alarm( glitch->id ); // may have just fired, that's fine
+        glitch->id = 0;
+    }
+    // returns 0 when it already fired (steady 0 / time past), -1 on no slots
+    alarm_id_t id = add_alarm_in_us( glitch->steady, alarm_callback, glitch/*user_data*/, true/*fire_if_past*/ );
+    glitch->id = ( id > 0 ) ? id : 0;
 }
 
 int gpioSetAlertFunc(unsigned gpio, gpioAlertFunc_t f) {
@@ -130,9 +143,16 @@ int gpioSetAlertFunc(unsigned gpio, gpioAlertFunc_t f) {
     if ( f ) {
         glitch->callback = f;
         glitch->gpio = gpio;
+        glitch->last = gpio_get( gpio ) ? 1 : 0;
         gpio_set_irq_enabled_with_callback( gpio, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true/*enable*/, &gpio_callback);
     } else {
-        memset( glitch, 0x00, sizeof(glitch_t) );
+        // keep gpio and steady: wiping steady here dropped the glitch filter,
+        // so the flippers had no debounce from the second game on
+        glitch->callback = 0;
+        if ( glitch->id > 0 ) {
+            cancel_alarm( glitch->id );
+            glitch->id = 0;
+        }
     }
     return 0;
 }

@@ -5,8 +5,15 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-void switchesInit(void);
+// playfield switches (not flippers, those are handled directly in flippers.c)
+//
+// like cabin fever's slow switches: the gpio alert (interrupt context on the
+// pico) only queues the change, and switchesDrive() hands it to the game from
+// the main loop.
 
+void switchesInit(void);
+void switchesDrive(void);
+bool switchClosed(int gpio);
+const char* switchName(int gpio);
 
 #endif // _SWITCHES_H_
-

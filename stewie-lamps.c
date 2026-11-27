@@ -102,7 +102,7 @@ void ledMatrixInit(void) {
   gpioSetMode( LED_MATRIX_CLK, PI_OUTPUT );
   mcp23017Init();
   writeRow( 0x80 ); // blank all lamps
-  assert( gpioSetTimerFunc( TIMER_MATRIX, 10, matrixRefresh ) == 0);
+  gpioSetTimerFunc( TIMER_MATRIX, 10, matrixRefresh ); // not in assert(), -DNDEBUG (pico release) removes the call
 }
 
 

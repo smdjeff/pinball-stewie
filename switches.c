@@ -1,195 +1,83 @@
+
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-#include <sys/time.h>
-#include <unistd.h>
-#include <assert.h>
 #include "portable.h"
-#include "stewie-lamps.h"
-#include "lamps.h"
-#include "sounds.h"
 #include "game.h"
-#include "display.h"
+#include "timers.h"
 
 #include "switches.h"
 
 
-static char* switchName(int gpio) {
+const char* switchName(int gpio) {
    switch( gpio ) {
        case SWITCH_START:         return "start";
        case SWITCH_FLIPPER_LEFT:  return "flipper_left";
        case SWITCH_FLIPPER_RIGHT: return "flipper_right";
-       case SWITCH_LOIS:          return "louis";
+       case SWITCH_LOIS:          return "lois";
        case SWITCH_MEG:           return "meg";
        case SWITCH_PETER:         return "peter";
        case SWITCH_SHOOTER:       return "shooter";
        case SWITCH_BRIAN_CHRIS:   return "brian_chris";
        case SWITCH_CHRIS_BRIAN:   return "chris_brian";
-       default: return "?"; 
+       default: return "?";
    }
 }
 
-static void shooterOff(void) {
-   gpioWrite( SOLENOID_SHOOTER, 0 );
-   gpioCancelTimer( TIMER_SHOOTER );
+// switches are pulled up and driven low by SWITCH_DRIVE_SIGNAL when closed
+bool switchClosed(int gpio) {
+    return gpioRead( gpio ) == 0;
 }
+
+// single producer (alert callbacks) / single consumer (main loop) ring
+#define QUEUE_SIZE 32
+typedef struct {
+    uint8_t gpio;
+    uint8_t level;
+} switchEvent_t;
+static switchEvent_t queue[ QUEUE_SIZE ];
+static volatile uint8_t head = 0;
+static volatile uint8_t tail = 0;
 
 static void switchCallback(int gpio, int level, uint32_t tick) {
-    static bool brian_sw = false;
-    static bool chris_sw = false;
-    static int balls = 0;
-    
-    printf("switch %s %d\n", switchName(gpio), level);
-    
-    if ( balls <= 0 ) {
-        if ( gpio == SWITCH_START ) {
-            if ( level == 0 ) {
-                balls = 5;
-                printf("balls:%d\n", balls);
-                soundPlay( sound_start );
-                gameStart();
-            }
-        }
+    // interrupt context on the pico: queue it and get out
+    uint8_t next = (head + 1) % QUEUE_SIZE;
+    if ( next == tail ) {
+        return; // full, drop it
     }
-    
-    switch ( gpio ) {
-            
-       case SWITCH_START:
-           if ( level == 0 ) {
-              if ( gpioRead( SWITCH_SHOOTER ) == 0 ) {
-                 soundPlay( sound_launch );
-                 gpioWrite( SOLENOID_SHOOTER, 1 );
-                 gpioSetTimerFunc( TIMER_SHOOTER, 100, shooterOff );
-              }
-           }
-           break;
-            
-        case SWITCH_SHOOTER:
-            if ( level == 0 ) {
-                balls--;
-                printf("balls:%d\n", balls);
-                if ( balls > 0 ) {
-                    lampsBlink( blink_shoot_again );
-                    soundPlay( sound_drain );
-                    displayBall( balls );
-                } else {
-                    lampsBlink( blink_none );
-                    gameStop();
-                    soundPlay( sound_game_over );
-                    displayText( "Damn" );
-                }
-            } else {
-                lampsBlink( blink_none );              
-            }
-            break;
-            
-        case SWITCH_LOIS: {
-            if ( level != 0 ) {
-               break;
-            }
-            static int j = 0;
-            j |= 0x01;
-            ledMatrixLois( j );
-            j <<= 1;
-            if ( j > 0x0F ) {
-                j = 0;
-                soundPlay( sound_lois );
-                lampsBlink( blink_lois );
-                displayScore( 100 );
-            } else {
-            	displayScore( 10 );
-            }
-            soundPlay( sound_hit );
-            break; }   
+    queue[head].gpio = gpio;
+    queue[head].level = level;
+    __sync_synchronize(); // event visible before head moves (pigpio thread on the pi)
+    head = next;
+}
 
-        case SWITCH_MEG: {
-            if ( level != 0 ) {
-               break;
-            }
-            static int j = 0;
-            j |= 0x01;
-            ledMatrixMeg( j );
-            j <<= 1;
-            if ( j > 0x07 ) {
-                j = 0;
-                soundPlay( sound_meg );
-                lampsBlink( blink_meg );
-                displayScore( 100 );
-            } else {
-                displayScore( 10 );
-	    }
-            soundPlay( sound_hit );
-            break; } 
+// one hit can still close a mechanical switch more than once (ball rattling
+// on a target), ignore closes this soon after the last one
+#define REFIRE_MS  150
 
-        case SWITCH_PETER: {
-            if ( level != 0 ) {
-               break;
+void switchesDrive(void) {
+    static uint32_t lastClosed[ 32 ] = {0,};
+    while ( tail != head ) {
+        __sync_synchronize();
+        switchEvent_t e = queue[tail];
+        tail = (tail + 1) % QUEUE_SIZE;
+        if ( e.level > 1 ) {
+            continue; // pigpio watchdog timeout, not a switch change
+        }
+        bool closed = ( e.level == 0 );
+        if ( closed && e.gpio < 32 ) {
+            uint32_t now = getSysTime();
+            if ( lastClosed[e.gpio] && (uint32_t)(now - lastClosed[e.gpio]) < REFIRE_MS ) {
+                printf("switch %s bounce ignored\n", switchName(e.gpio));
+                continue;
             }
-            static int j = 0;
-            j |= 0x01;
-            ledMatrixPeter( j );
-            j <<= 1;
-            if ( j > 0x1F ) {
-                j = 0;
-                soundPlay( sound_peter );
-                lampsBlink( blink_peter );
-                displayScore( 100 );
-            } else {
-                displayScore( 10 );
-            }
-            soundPlay( sound_hit );
-            break; } 
-
-        case SWITCH_BRIAN_CHRIS: {
-            if ( level != 0 ) {
-               break;
-            }
-            if ( !brian_sw ) {
-               chris_sw = true;
-               break;
-            }
-            brian_sw = false; 
-            static int j = 0;
-            j |= 0x01;
-            ledMatrixChris( j );
-            j <<= 1;
-            if ( j > 0x1F ) {
-                j = 0;
-                soundPlay( sound_chris );
-                lampsBlink( blink_chris );
-                displayScore( 100 );
-            } else {
-                displayScore( 10 );
-            }
-            soundPlay( sound_hit );
-            break; } 
-
-        case SWITCH_CHRIS_BRIAN: {
-            if ( level != 0 ) {
-               break;
-            }
-            if ( !chris_sw ) {
-               brian_sw = true;
-               break;
-            }
-            chris_sw = false;
-            static int j = 0;
-            j |= 0x01;
-            ledMatrixBrian( j );
-            j <<= 1;
-            if ( j > 0x1F ) {
-                j = 0;
-                soundPlay( sound_brian );
-                lampsBlink( blink_brian );
-                displayScore( 100 );
-            } else {
-                displayScore( 10 );
-            }
-            soundPlay( sound_hit );
-            break; } 
+            lastClosed[e.gpio] = now ? now : 1;
+        }
+        printf("switch %s %s\n", switchName(e.gpio), closed ? "closed" : "open");
+        gameSwitch( e.gpio, closed );
     }
 }
-    
+
 void switchesInit(void) {
     printf("switchesInit()\n");
     int switches[] = {
@@ -205,12 +93,13 @@ void switchesInit(void) {
         int gpio = switches[i];
         gpioSetMode( gpio, PI_INPUT );
         gpioSetPullUpDown( gpio, PI_PUD_UP );
-        gpioGlitchFilter( gpio, 250 );
+        gpioGlitchFilter( gpio, 3000 ); // mechanical: steady 3 ms before it counts
         gpioSetAlertFunc( gpio, switchCallback );
     }
-    gpioGlitchFilter( SWITCH_SHOOTER, 2000 );
+    gpioGlitchFilter( SWITCH_SHOOTER, 5000 );
+    // the loop optos don't bounce, and a fast ball only blocks them briefly
+    gpioGlitchFilter( SWITCH_BRIAN_CHRIS, 500 );
+    gpioGlitchFilter( SWITCH_CHRIS_BRIAN, 500 );
     gpioSetMode( SWITCH_DRIVE_SIGNAL, PI_OUTPUT );
     gpioWrite( SWITCH_DRIVE_SIGNAL, 0 );
 }
-
-

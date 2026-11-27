@@ -14,38 +14,43 @@
 #define SOLENOID_HOLD     0.80
 
 static void holdLeftCallback(void) {
-    printf("flipper left hold\n");
     gpioPWM( SOLENOID_FLIPPER_LEFT, 255.0 * SOLENOID_HOLD );
-    assert( gpioCancelTimer( TIMER_LEFT_FLIP ) == 0 );
+    gpioCancelTimer( TIMER_LEFT_FLIP ); // not in assert(), -DNDEBUG (pico release) removes the call
+    // this runs from the main loop, the release runs in interrupt context. if
+    // the button let go while we were getting here, don't leave it on hold.
+    if ( gpioRead( SWITCH_FLIPPER_LEFT ) != 0 ) {
+        gpioWrite( SOLENOID_FLIPPER_LEFT, SOLENOID_OFF );
+    }
 }
 
 static void holdRightCallback(void) {
-    printf("flipper right hold\n");
     gpioPWM( SOLENOID_FLIPPER_RIGHT, 255.0 * SOLENOID_HOLD );
-    assert( gpioCancelTimer( TIMER_RIGHT_FLIP ) == 0 );
+    gpioCancelTimer( TIMER_RIGHT_FLIP ); // not in assert(), -DNDEBUG (pico release) removes the call
+    // this runs from the main loop, the release runs in interrupt context. if
+    // the button let go while we were getting here, don't leave it on hold.
+    if ( gpioRead( SWITCH_FLIPPER_RIGHT ) != 0 ) {
+        gpioWrite( SOLENOID_FLIPPER_RIGHT, SOLENOID_OFF );
+    }
 }
 
+// interrupt context on the pico, keep it short and no printf
 static void switchRightCallback(int gpio, int level, uint32_t tick) {
-    if ( level == RISING_EDGE ) {
-        printf("flipper right on\n");  
+    if ( level == 0 ) { // pressed, pulled-up switch reads low
         gpioWrite( SOLENOID_FLIPPER_RIGHT, SOLENOID_ON );
-        assert( gpioSetTimerFunc( TIMER_RIGHT_FLIP, SOLENOID_ON_MS, holdRightCallback ) == 0 );
+        gpioSetTimerFunc( TIMER_RIGHT_FLIP, SOLENOID_ON_MS, holdRightCallback ); // not in assert(), -DNDEBUG (pico release) removes the call
     } else {
-        printf("flipper right off\n");  
         gpioWrite( SOLENOID_FLIPPER_RIGHT, SOLENOID_OFF );
-        assert( gpioCancelTimer( TIMER_RIGHT_FLIP ) == 0 );
+        gpioCancelTimer( TIMER_RIGHT_FLIP ); // not in assert(), -DNDEBUG (pico release) removes the call
     }
 }
 
 static void switchLeftCallback(int gpio, int level, uint32_t tick) {
-    if ( level == RISING_EDGE ) {
-        printf("flipper left on\n");
+    if ( level == 0 ) { // pressed, pulled-up switch reads low
         gpioWrite( SOLENOID_FLIPPER_LEFT, SOLENOID_ON );
-        assert( gpioSetTimerFunc( TIMER_LEFT_FLIP, SOLENOID_ON_MS, holdLeftCallback ) == 0 );
+        gpioSetTimerFunc( TIMER_LEFT_FLIP, SOLENOID_ON_MS, holdLeftCallback ); // not in assert(), -DNDEBUG (pico release) removes the call
     } else {
-        printf("flipper left off\n");
         gpioWrite( SOLENOID_FLIPPER_LEFT, SOLENOID_OFF );
-        assert( gpioCancelTimer( TIMER_LEFT_FLIP ) == 0 );
+        gpioCancelTimer( TIMER_LEFT_FLIP ); // not in assert(), -DNDEBUG (pico release) removes the call
     }
 }
 
