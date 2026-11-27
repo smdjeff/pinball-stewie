@@ -21,40 +21,59 @@ https://youtu.be/de2w1HFm3PM
 * I2C MCP23017 [Adafruit GPIO Expander](https://learn.adafruit.com/gpio-expander-bonnet) — playfield lamp matrix
 * I2C 17x7 LED matrix with PWM IS31FL3731 [PiMoroni ScrollPhatHD](https://shop.pimoroni.com/products/scroll-phat-hd) — score display
 * PCM 3W DAC MAX98357 [Adafruit Stereo Speaker Bonnet](https://www.adafruit.com/product/3346) — sound (not yet ported to Pico, see below)
-* Solenoid and lamp MOSFETs [IRLB8721](https://cdn-shop.adafruit.com/datasheets/irlb8721pbf.pdf)
+* Solenoid and lamp MOSFETs [IRLB8721](https://cdn-shop.adafruit.com/datasheets/irlb8721pbf.pdf), on a FET board at the bottom of the header stack
+* Red Robotics Pico 2 Pi adapter (v0.4), puts the Pico on a Pi 40 pin header
 
 ### Pico pin usage
 Source of truth is [`portable.h`](portable.h).
 
-| GPIO | Function  | Usage |
-| ---- | --------- | ----- |
-|    0 | uart0_tx  | serial tx |
-|    1 | uart0_rx  | serial rx |
-|    2 |           | switch flipper left |
-|    3 |           | switch start |
-|    4 |           | switch flipper right |
-|    5 |           | switch shooter |
-|    6 |           | fet solenoid flipper left |
-|    7 |           | fet solenoid flipper right |
-|    8 |           | fet solenoid shooter |
-|    9 |           | fet lamp playfield gi |
-|   10 |           | fet lamp shoot again |
-|   11 |           | playfield led matrix clock (mcp23017) |
-|   12 |           | |
-|   13 |           | |
-|   14 | i2c1_sda  | is31fl3731 display sda |
-|   15 | i2c1_scl  | is31fl3731 display scl |
-|   16 |           | |
-|   17 |           | switch chris_brian |
-|   18 |           | switch brian_chris |
-|   19 |           | switch drive_signal |
-|   20 | i2c0_sda  | mcp23017 sda (addr 0x20) |
-|   21 | i2c0_scl  | mcp23017 scl |
-|   22 |           | switch peter |
-|   25 | led       | built-in LED |
-|   26 |           | switch meg |
-|   27 |           | switch lois |
-|   28 |           | |
+The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pico-2-pi-adaptor-plate-proves-that-sometimes-it-s-the-simple-things-in-life-that-help-out-7f27e1de6208) adapter (v0.4), which routes Pico pins onto a standard 40 pin Pi header. The Adafruit GPIO Expander Bonnet and the FET board stack on that header, and the harness is the one from the original Pi Zero build. So the Pico pin numbers aren't arbitrary: each one is the Pico pin the adapter routes to the Pi pin that wire was already on.
+
+| Pico GPIO | Pi BCM | Header pin | Usage |
+| --------- | ------ | ---------- | ----- |
+| 0 | 14 txd | 8 | serial tx (stdio is on USB) |
+| 1 | 15 rxd | 10 | serial rx |
+| 2 | 11 sclk | 23 | switch flipper left |
+| 3 | 10 mosi | 19 | switch start |
+| 4 | 9 miso | 21 | switch flipper right |
+| 5 | 8 ce0 | 24 | switch shooter |
+| 6 | 4 | 7 | fet solenoid flipper left (pwm hold) |
+| 7 | 17 | 11 | fet solenoid flipper right (pwm hold) |
+| 8 | 27 | 13 | fet solenoid shooter |
+| 9 | 22 | 15 | fet lamp playfield gi |
+| 10 | 5 | 29 | fet lamp shoot again |
+| 11 | 6 | 31 | playfield lamp matrix clock |
+| 12 | 13 | 33 |  |
+| 13 | 19 | 35 | (was audio pcm fs on the Pi Zero) |
+| 14 | 26 | 37 | i2c1 sda, is31fl3731 display |
+| 15 | 21 | 40 | i2c1 scl, is31fl3731 display (was audio pcm dout) |
+| 16 | 20 | 38 |  |
+| 17 | 16 | 36 | switch chris_brian (opto) |
+| 18 | 12 | 32 | switch brian_chris (opto) |
+| 19 | 7 ce1 | 26 | switch drive signal (common, held low) |
+| 20 | 2 sda | 3 | i2c0 sda, mcp23017 bonnet (addr 0x20) |
+| 21 | 3 scl | 5 | i2c0 scl, mcp23017 bonnet |
+| 22 | 25 | 22 | switch peter |
+| 25 | - | - | built-in LED |
+| 26 | 24 | 18 | switch meg |
+| 27 | 23 | 16 | switch lois |
+| 28 | 18 | 12 | (was audio pcm clk on the Pi Zero) |
+| - | 0 / 1 | 27 / 28 | not connected on the adapter |
+| -  | -       | mcp23017 GPA0 | lamp matrix data D0 (row select, inverted, in the first byte) |
+| -  | -       | mcp23017 GPA1 | lamp matrix data D1 (row select, inverted, in the first byte) |
+| -  | -       | mcp23017 GPA2 | lamp matrix data D2 |
+| -  | -       | mcp23017 GPA3 | lamp matrix data D3 |
+| -  | -       | mcp23017 GPA4 | lamp matrix data D4 |
+| -  | -       | mcp23017 GPA5 | lamp matrix data D5 |
+| -  | -       | mcp23017 GPA6 | lamp matrix data D6 |
+| -  | -       | mcp23017 GPA7 | lamp matrix data D7 (blanks all lamps when high) |
+| -  | -       | mcp23017 GPB0-7 | unused (configured as outputs) |
+
+Two I2C buses: i2c0 for the MCP23017 (the bonnet hardwires it to the Pi's SDA/SCL), i2c1 for the Scroll pHAT HD (0x74). On the Pi Zero they shared one bus.
+
+The playfield lamp matrix is the Stern shift register board (Family Guy manual p.142). Each refresh ([`stewie-lamps.c`](stewie-lamps.c)) writes four bytes on MCP23017 port A, latching each one with a pulse on GPIO 11: the row select byte, then the column data bytes for chris/lois, peter, and brian/meg. The two rows alternate every 10 ms.
+
+Header pin 40 (Pi BCM21) was the speaker bonnet's PCM data on the Pi Zero; it is now the display's SCL, so the audio port will need different pins.
 
 ## Building
 

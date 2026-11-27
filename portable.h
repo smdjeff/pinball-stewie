@@ -2,7 +2,9 @@
 #define _PORTABLE_H_
 
 //////////////////////////////////////////////////////////////////////////
-// arbitrary connections of stewie pinball machine to raspberry pi io
+// connections of stewie pinball machine to the pico. the pico sits in a
+// red robotics pico 2 pi adapter, so these are the pico pins that land on the
+// pi zero header pins the harness was wired to. see the README pin table.
 
 #define SERIAL_TX                0    // uart0_tx
 #define SERIAL_RX                1    // uart0_rx
