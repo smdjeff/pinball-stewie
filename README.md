@@ -20,7 +20,7 @@ https://youtu.be/de2w1HFm3PM
 * Raspberry [Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) (RP2040) — main controller
 * I2C MCP23017 [Adafruit GPIO Expander](https://learn.adafruit.com/gpio-expander-bonnet) — playfield lamp matrix
 * I2C 17x7 LED matrix with PWM IS31FL3731 [PiMoroni ScrollPhatHD](https://shop.pimoroni.com/products/scroll-phat-hd) — score display
-* PCM 3W DAC MAX98357 [Adafruit Stereo Speaker Bonnet](https://www.adafruit.com/product/3346) — sound (not yet ported to Pico, see below)
+* PCM 3W DAC MAX98357 [Adafruit Stereo Speaker Bonnet](https://www.adafruit.com/product/3346) — sound, I2S from the Pico's PIO (see [Sound](#sound))
 * Solenoid and lamp MOSFETs [IRLB8721](https://cdn-shop.adafruit.com/datasheets/irlb8721pbf.pdf), on a FET board at the bottom of the header stack
 * Red Robotics Pico 2 Pi adapter (v0.4), puts the Pico on a Pi 40 pin header
 
@@ -44,9 +44,9 @@ The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pic
 | 10 | 5 | 29 | fet lamp shoot again |
 | 11 | 6 | 31 | playfield lamp matrix clock |
 | 12 | 13 | 33 |  |
-| 13 | 19 | 35 | audio i2s lrclk, speaker bonnet (not yet used) |
+| 13 | 19 | 35 | audio i2s lrclk, speaker bonnet |
 | 14 | 26 | 37 | i2c1 sda, is31fl3731 display |
-| 15 | 21 | 40 | audio i2s data, speaker bonnet (not yet used) |
+| 15 | 21 | 40 | audio i2s data, speaker bonnet |
 | 16 | 20 | 38 | switch lois |
 | 17 | 16 | 36 | switch chris_brian (opto) |
 | 18 | 12 | 32 | switch brian_chris (opto) |
@@ -57,7 +57,7 @@ The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pic
 | 25 | - | - | built-in LED |
 | 26 | 24 | 18 | switch meg |
 | 27 | 23 | 16 | i2c1 scl, is31fl3731 display |
-| 28 | 18 | 12 | audio i2s bclk, speaker bonnet (not yet used) |
+| 28 | 18 | 12 | audio i2s bclk, speaker bonnet |
 | - | 0 / 1 | 27 / 28 | not connected on the adapter |
 | -  | -       | mcp23017 GPA0 | lamp matrix data D0 (row select, inverted, in the first byte) |
 | -  | -       | mcp23017 GPA1 | lamp matrix data D1 (row select, inverted, in the first byte) |
@@ -78,16 +78,17 @@ The speaker bonnet keeps its Pi Zero pins (BCM18/19/21). To make room on its own
 ## Building
 
 ### Pi Pico (primary target)
-Requires the [Pico SDK](https://github.com/raspberrypi/pico-sdk).
+Requires the [Pico SDK](https://github.com/raspberrypi/pico-sdk), plus `python3` and `ffmpeg` to build the sounds. The sound files aren't in git, fetch them first with [`sounds/download.sh`](sounds/download.sh); without them the firmware still builds, just silent.
 
 ```
 export PICO_SDK_PATH=/path/to/pico-sdk
 mkdir build && cd build
 cmake ..
 make
+make flash    # picotool, reboots a running pico into BOOTSEL by itself
 ```
 
-Copy `build/stewie.uf2` to the Pico while holding BOOTSEL. Console output is on USB CDC serial.
+Or copy `build/stewie.uf2` to the Pico while holding BOOTSEL. Console output is on USB CDC serial.
 
 ### Desktop (simulation)
 `make && ./stewie` on a non-Pi host builds against [`linux/portable.c`](linux/portable.c), a single threaded simulation driven from the keyboard (or a piped script):
@@ -113,16 +114,22 @@ The game layer follows [Cabin Fever](https://github.com/smdjeff/pinball-cabin-fe
 * [`switches.c`](switches.c) playfield switch changes are queued by the gpio alert and handed to the game by `switchesDrive()`.
 * [`game.c`](game.c) game flow (start, next ball, drain, game over), ball launch with up to 3 retries if the ball doesn't leave the shooter lane, shot scoring and the play modes.
 
-Sound is not implemented on the Pico yet. The old Linux build piped audio to a player via `popen`; the Pico will need an I2S driver (PIO) for the MAX98357.
+### Sound
+* [`pico/i2s.pio`](pico/i2s.pio) I2S for the speaker bonnet. The adapter puts its three pins on non-consecutive Pico pins, so BCLK is the side-set, DIN the out pin and LRCLK the set pin.
+* [`pico/audio.c`](pico/audio.c) a small mixer, 16 kHz mono on both channels. Two DMA channels ping-pong over 8 ms buffers into the PIO, and the DMA interrupt mixes up to 5 voices (one is the music loop) into the buffer that just finished. A new clip replaces one still playing from the same group, so two hits don't stack, but a hit plays over the launch.
+* [`tools/mksounds.py`](tools/mksounds.py) runs at build time: resamples the wavs (24 kHz, which the MAX98357 doesn't support) to 16 kHz with ffmpeg and compresses them to IMA ADPCM, 4:1, so they fit in flash with the firmware (about 1.6 of 2 MB). Which clips go with which sound, and their volume, is the `GROUPS` table at the top.
+* [`sounds.c`](sounds.c) `soundPlay()` picks a random clip from the group, `soundCount()` the "n to go" callouts, `soundMusic()` loops a track and leaves it alone if it's already on.
 
 ## Legacy: Raspberry Pi Zero W
 The game originally ran on a Pi Zero W using the real pigpio library, with ZeroMQ between the game and the Python display server. That setup is still in the tree but is no longer the main target: [`setup.txt`](setup.txt), [`display-server.py`](display-server.py), [`stewie.service`](stewie.service), [`stewie-display.service`](stewie-display.service), and the `RASPBERRY` path in the `makefile`. The Pi Zero pin map is in this README's git history.
 
 ## Game operation
-There are only 5 shots and each shot has a corresponding switch. The Peter and Brian shots share a loop so the sequence of the two opto switches triggering determines which shot is taken. Besides these switches, the only other input to game play is time. Outputs include all 22 playfield lamps and the LED display.
+There are only 5 shots and each shot has a corresponding switch. The Chris and Brian shots share a loop so the sequence of the two opto switches triggering determines which shot is taken. Besides these switches, the only other input to game play is time. Outputs include all 22 playfield lamps, the LED display and sound.
+
+Start plays a multiball callout and the main theme loops under the game. Launches, hits and drains each have a few clips, a column completed in regular play gets that character's line, and game over gets a Stewie line.
 
 ### Attract mode
-All 22 playfield lamps are strobbed in various *attractive* sequences. 
+All 22 playfield lamps are strobbed in various *attractive* sequences. Like Cabin Fever, a flipper press gets a random line (Stewie, or Quagmire's giggety), unless the flippers were pressed in the last minute.
 
 Implemented: start, Peter, Meg and Chris. Lois and Brian modes are still regular play (each hit lights the next lamp in the column) until flipper power control and the quick draw are written.
 
@@ -131,11 +138,11 @@ At the start of each ball each shot is lit in sequence. Which ever is hit select
 
 ### Peter mode
 
-Regular Stewie pinball mode from Family Guy. 30 second timer to hit all 22 playfield lamps for big bonus and light show. Draining results in auto plunge only. Mode is ended at timer expiration.
+Regular Stewie pinball mode from Family Guy. 30 second timer to hit all 22 playfield lamps for big bonus and light show. Draining results in auto plunge only ("1 more time"). Mode is ended at timer expiration. The timed event music plays, each completed column calls out "n to go", and all 22 lamps get the jackpot.
 
 ### Meg mode
 
-Shoot each family member (hit each column once). The mode ends when the ball drains.
+Shoot each family member (hit each column once), with "n to go" callouts and a jackpot for the whole family. The mode ends when the ball drains.
 
 ### Lois mode
 
@@ -143,7 +150,7 @@ Flipper energy, inspired by King Pin. Collect every family member. Flipper power
 
 ### Chris mode
 
-Evil monkey song plays. Shoot the monkey. A whole column is randomly lit if it's hit double points are awarded. If a 5 second timeout is reached then a new column is chosen. The mode ends when the ball drains.
+Chris' theme music plays. Shoot the monkey. A whole column is randomly lit if it's hit double points are awarded. If a 5 second timeout is reached then a new column is chosen. The mode ends when the ball drains.
 
 ### Brian mode
 
