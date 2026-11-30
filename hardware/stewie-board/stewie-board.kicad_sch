@@ -1,0 +1,249 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "94683f5c-9cd9-448e-be96-9792537b5cb8")
+	(paper "A")
+	(title_block
+		(title "Stewie pinball controller (RP2350B, USB-C PD)")
+		(date "2026-11-29")
+		(rev "S1")
+		(comment 1 "Stewie pinball controller, RP2354B + USB-C PD")
+		(comment 2 "Jeff Mathews")
+	)
+	(lib_symbols)
+	(text "Audio: stereo MAX98357A"
+		(exclude_from_sim no)
+		(at 25.4 117.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1efc64b5-c2a2-4066-b251-fa5637de2a9b")
+	)
+	(text "Power: USB-C PD, sense, bucks"
+		(exclude_from_sim no)
+		(at 101.6 66.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f2d9787-89cb-465f-bf24-493dadab85d6")
+	)
+	(text "IO: drivers, switches, connectors"
+		(exclude_from_sim no)
+		(at 101.6 117.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "900e6c67-2c60-4eed-8372-2a87d4778769")
+	)
+	(text "RP2354B core (RPi minimal design)"
+		(exclude_from_sim no)
+		(at 25.4 66.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f8b41930-e845-4325-b5b4-0ddf9e2110a5")
+	)
+	(sheet
+		(at 25.4 30.48)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "710a53c2-4c7c-4a72-9a9a-55376fb81073")
+		(property "Sheetname" "rp"
+			(at 25.4 29.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp.kicad_sch"
+			(at 25.4 61.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 101.6 81.28)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9716111b-a58f-464f-b036-3521cfb06f84")
+		(property "Sheetname" "io"
+			(at 101.6 80.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "io.kicad_sch"
+			(at 101.6 112.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 101.6 30.48)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9efa39ad-8398-4739-84fc-0f540bdba91d")
+		(property "Sheetname" "power"
+			(at 101.6 29.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 101.6 61.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 81.28)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ee9ae8aa-9cc2-4c3a-9998-7791e7a0c86d")
+		(property "Sheetname" "audio"
+			(at 25.4 80.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 25.4 112.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

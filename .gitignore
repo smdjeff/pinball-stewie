@@ -16,3 +16,8 @@ _deps
 *.pyc
 stewie
 
+build-*
+/hardware/reference/rp2350b-minimal
+.DS_Store
+/hardware/stewie-board/stewie-board-backups
+*.kicad_prl
