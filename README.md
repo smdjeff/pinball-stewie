@@ -25,7 +25,7 @@ https://youtu.be/de2w1HFm3PM
 * Red Robotics Pico 2 Pi adapter (v0.4), puts the Pico on a Pi 40 pin header
 
 ### Pico pin usage
-Source of truth is [`portable.h`](portable.h).
+Source of truth is [`boards/pins-pico.h`](boards/pins-pico.h). The custom board ([`hardware/stewie-board`](hardware/stewie-board/README.md)) has its own map in [`boards/pins-stewie-board.h`](boards/pins-stewie-board.h).
 
 The Pico sits in a Red Robotics [Pico 2 Pi](https://www.hackster.io/news/the-pico-2-pi-adaptor-plate-proves-that-sometimes-it-s-the-simple-things-in-life-that-help-out-7f27e1de6208) adapter (v0.4), which routes Pico pins onto a standard 40 pin Pi header. The Adafruit GPIO Expander Bonnet and the FET board stack on that header, and the harness is the one from the original Pi Zero build. So the Pico pin numbers aren't arbitrary: each one is the Pico pin the adapter routes to the Pi pin that wire was already on.
 
@@ -86,6 +86,14 @@ mkdir build && cd build
 cmake ..
 make
 make flash    # picotool, reboots a running pico into BOOTSEL by itself
+```
+
+This builds for the Pico in its adapter. For the custom RP2350B board use its own build dir:
+
+```
+mkdir build-custom && cd build-custom
+cmake -DSTEWIE_BOARD=custom ..
+make
 ```
 
 Or copy `build/stewie.uf2` to the Pico while holding BOOTSEL. Console output is on USB CDC serial.

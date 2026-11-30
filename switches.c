@@ -24,7 +24,8 @@ const char* switchName(int gpio) {
    }
 }
 
-// switches are pulled up and driven low by SWITCH_DRIVE_SIGNAL when closed
+// switches are pulled up and pulled low when closed: by SWITCH_DRIVE_SIGNAL
+// on the pico build, straight to ground on the custom board
 bool switchClosed(int gpio) {
     return gpioRead( gpio ) == 0;
 }
@@ -56,7 +57,7 @@ void switchesAlert(int gpio, int level, uint32_t tick) {
 #define REFIRE_MS  150
 
 void switchesDrive(void) {
-    static uint32_t lastClosed[ 32 ] = {0,};
+    static uint32_t lastClosed[ 48 ] = {0,};
     while ( tail != head ) {
         __sync_synchronize();
         switchEvent_t e = queue[tail];
@@ -65,7 +66,7 @@ void switchesDrive(void) {
             continue; // pigpio watchdog timeout, not a switch change
         }
         bool closed = ( e.level == 0 );
-        if ( closed && e.gpio < 32 ) {
+        if ( closed && e.gpio < 48 ) {
             uint32_t now = getSysTime();
             if ( lastClosed[e.gpio] && (uint32_t)(now - lastClosed[e.gpio]) < REFIRE_MS ) {
                 printf("switch %s bounce ignored\n", switchName(e.gpio));
@@ -100,6 +101,8 @@ void switchesInit(void) {
     // the loop optos don't bounce, and a fast ball only blocks them briefly
     gpioGlitchFilter( SWITCH_BRIAN_CHRIS, 500 );
     gpioGlitchFilter( SWITCH_CHRIS_BRIAN, 500 );
+#if defined( SWITCH_DRIVE_SIGNAL )
     gpioSetMode( SWITCH_DRIVE_SIGNAL, PI_OUTPUT );
     gpioWrite( SWITCH_DRIVE_SIGNAL, 0 );
+#endif
 }

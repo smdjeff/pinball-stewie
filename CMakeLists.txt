@@ -1,5 +1,17 @@
 cmake_minimum_required(VERSION 3.12)
 
+# which hardware: "pico" (a pico in the pico 2 pi adapter with the bonnets, the
+# default) or "custom" (hardware/stewie-board, rp2350b). use a separate build
+# dir per board, e.g.  mkdir build-custom && cd build-custom && cmake -DSTEWIE_BOARD=custom ..
+set(STEWIE_BOARD "pico" CACHE STRING "target hardware: pico or custom")
+set_property(CACHE STEWIE_BOARD PROPERTY STRINGS pico custom)
+if(STEWIE_BOARD STREQUAL "custom")
+    set(PICO_BOARD stewie_board)
+    set(PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
+elseif(NOT STEWIE_BOARD STREQUAL "pico")
+    message(FATAL_ERROR "STEWIE_BOARD must be pico or custom, not ${STEWIE_BOARD}")
+endif()
+
 include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 
 project(stewie C CXX ASM)
@@ -7,6 +19,9 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
 add_compile_definitions(RASPBERRY_PICO)
+if(STEWIE_BOARD STREQUAL "custom")
+    add_compile_definitions(STEWIE_BOARD_CUSTOM)
+endif()
 
 pico_sdk_init()
 

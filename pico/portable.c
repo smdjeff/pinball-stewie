@@ -99,7 +99,7 @@ typedef struct {
     int last;               // last level reported
     gpioAlertFunc_t callback;
 } glitch_t;
-static glitch_t glitches[32] = {0,};
+static glitch_t glitches[48] = {0,};   // rp2350b has 48 gpio
 
 #define PICO_GPIO_EVENT_LEVEL_LOW   (1<<0)
 #define PICO_GPIO_EVENT_LEVEL_HIGH  (1<<1)
@@ -274,13 +274,13 @@ int i2cOpen(unsigned bus, unsigned address, unsigned flags) {
     switch ( bus ) {
       case 0: 
         instance = i2c0; 
-        sda = MCP23017_SDA;
-        scl = MCP23017_SCL;
+        sda = I2C0_SDA;
+        scl = I2C0_SCL;
         break;
       case 1: 
         instance = i2c1; 
-        sda = DISPLAY_SDA;
-        scl = DISPLAY_SCL;
+        sda = I2C1_SDA;
+        scl = I2C1_SCL;
         break;
       default: 
         return -1;

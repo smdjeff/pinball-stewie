@@ -119,6 +119,14 @@ void audioInit(void) {
     irq_set_exclusive_handler( DMA_IRQ_0, dmaHandler );
     irq_set_enabled( DMA_IRQ_0, true );
     dma_channel_start( dma[0] );
+
+#if defined( AUDIO_SD )
+    // custom board: the amps' SD_MODE. low (the pin's reset state) keeps them
+    // off through boot; turn them on once the i2s clocks are running
+    gpio_init( AUDIO_SD );
+    gpio_set_dir( AUDIO_SD, GPIO_OUT );
+    gpio_put( AUDIO_SD, 1 );
+#endif
 }
 
 void audioPlay(int tag, const uint8_t *adpcm, uint32_t count, bool loop) {

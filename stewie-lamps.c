@@ -58,9 +58,21 @@ void ledMatrixChris(int value) {
   (value & 0x10) ? SET_BIT(c_0[r_0],0) : CLR_BIT(c_0[r_0],0); // S
 }
 
+// one byte onto the matrix data lines, latched on the clock's rising edge.
+// the pico build has them on mcp23017 port a, the custom board on gpio.
+static void matrixData(uint8_t b) {
+#if defined( LED_MATRIX_D0 )
+  for (int i=0; i<8; i++) {
+    gpioWrite( LED_MATRIX_D0 + i, (b >> i) & 1 );
+  }
+#else
+  mcp23017Output( b );
+#endif
+}
+
 static void writeRow(uint8_t b) {
   gpioWrite( LED_MATRIX_CLK, 0 );
-  mcp23017Output( b );
+  matrixData( b );
   gpioWrite( LED_MATRIX_CLK, 1 );
 }
 
@@ -100,7 +112,13 @@ void ledMatrixClear(void) {
 void ledMatrixInit(void) {
   printf("ledMatrixInit()\n");
   gpioSetMode( LED_MATRIX_CLK, PI_OUTPUT );
+#if defined( LED_MATRIX_D0 )
+  for (int i=0; i<8; i++) {
+    gpioSetMode( LED_MATRIX_D0 + i, PI_OUTPUT );
+  }
+#else
   mcp23017Init();
+#endif
   writeRow( 0x80 ); // blank all lamps
   gpioSetTimerFunc( TIMER_MATRIX, 10, matrixRefresh ); // not in assert(), -DNDEBUG (pico release) removes the call
 }
