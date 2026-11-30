@@ -21,3 +21,4 @@ build-*
 .DS_Store
 /hardware/stewie-board/stewie-board-backups
 *.kicad_prl
+~*.lck
