@@ -1,0 +1,28 @@
+(version 1)
+
+# Board Setup's hole clearance is set to 0.18 mm because KiCad treats it as an
+# absolute floor that custom rules can't go below. This rule restores
+# 0.25 mm for everything else.
+(rule "Hole clearance 0.25 mm"
+	(constraint hole_clearance (min 0.25mm)))
+
+# GCT USB4105 land pattern: the NPTH alignment pegs sit 0.194 mm from the
+# corner GND/VBUS pads by design. Relax hole clearance for J2's own items only.
+(rule "USB-C J2 peg to pad (GCT land pattern)"
+	(constraint hole_clearance (min 0.18mm))
+	(condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')"))
+
+# USB D+/D- are edge-coupled microstrip over In1 GND (0.17 mm / 0.20 mm gap, ~90 ohm diff
+# with 0.1 mm prepreg, er 4.1-4.5, solder mask on).
+# Keep the top-layer pour about 3x the trace width away so it doesn't pull the impedance down.
+(rule "USB pair to pour"
+	(constraint clearance (min 0.45mm))
+	(condition "A.NetClass == 'USB_DIFF_90' && B.Type == 'Zone'"))
+
+# Keep other signals out of the buck regulators; their own nets are allowed.
+(rule "Buck 5V: own nets only"
+	(constraint disallow track)
+	(condition "A.intersectsArea('BUCK_5V') && A.NetName != 'VBUS_IN' && A.NetName != 'GND' && A.NetName != '+5V' && A.NetName != 'Net-(U6-*'"))
+(rule "Buck 3V3: own nets only"
+	(constraint disallow track)
+	(condition "A.intersectsArea('BUCK_3V3') && A.NetName != 'VBUS_IN' && A.NetName != 'GND' && A.NetName != '+3V3' && A.NetName != 'Net-(U7-*'"))

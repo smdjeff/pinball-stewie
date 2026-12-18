@@ -1,3 +1,4 @@
 (sym_lib_table
   (version 7)
+  (lib (name "stewie")(type "KiCad")(uri "${KIPRJMOD}/stewie.kicad_sym")(options "")(descr "Project symbols (STUSB4531)"))
 )

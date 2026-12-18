@@ -1,0 +1,10 @@
+DRC Rules Export File for PCB: C:\Users\stella gioanni\OneDrive - STMicroelectronics\Documents\_PCBs\Mes_PCBs\STUSB4531 - USB Power Delivery\EVAL-SCS007V1_V1.2\Projet_Altium\EVAL_SCS007V1_V.2.PcbDoc
+RuleKind=Clearance|RuleName=Schematic Clearance Constraint_1|Scope=Board|Minimum=5.91
+RuleKind=Clearance|RuleName=Schematic Clearance Constraint|Scope=Board|Minimum=5.91
+RuleKind=Clearance|RuleName=Small_Clearance|Scope=Board|Minimum=5.91
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_Vias|Scope=Board|Minimum=5.91
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=10.00
+RuleKind=Width|RuleName=Width_C4|Scope=Board|Minimum=7.87
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=5.91

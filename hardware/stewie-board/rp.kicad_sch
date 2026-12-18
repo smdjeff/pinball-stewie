@@ -12,6 +12,316 @@
 		(comment 2 "Jeff Mathews")
 	)
 	(lib_symbols
+		(symbol "Device:C_Small_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Small_US"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "capacitor, small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Small_US_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.524 -0.762)
+					(mid 0 -0.3734)
+					(end 1.524 -0.762)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Small_US_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R_Small_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0.762 0.508 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Small_US"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "r resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_US_1_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "RPI - Power:GND"
 			(power global)
 			(pin_numbers
@@ -5250,7 +5560,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "NPTH FD2.75mm SM3.15mm KO6mm"
+			(property "Value" "#6 screw, NPTH 3.7mm"
 				(at 2.54 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5261,7 +5571,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "RPI_COMPILED:none_mh_npth_fd2p75mm_sm3p15mm_ko6mm"
+			(property "Footprint" "MountingHole:MountingHole_3.7mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5283,7 +5593,7 @@
 					)
 				)
 			)
-			(property "Description" "Mounting Hole, NPTH, Finished Dia=2.75mm, Soldermask Dia=3.15mm, Keep Out Dia=6mm"
+			(property "Description" "Mounting hole for #6 wood screw, NPTH, Finished Dia=3.7mm, Keep Out Dia=8mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5371,7 +5681,7 @@
 					)
 				)
 			)
-			(property "size" "FD2.75mm SM3.15mm KO6mm"
+			(property "size" "FD3.7mm KO8mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7320,6 +7630,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -7453,6 +7878,8 @@
 		(effects
 			(font
 				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
@@ -7464,28 +7891,21 @@
 		(effects
 			(font
 				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
 		(uuid "7079d14d-ebaf-4eb3-b264-7a4faf0b923e")
-	)
-	(text "BOOTSEL Button"
-		(exclude_from_sim no)
-		(at 342.138 201.676 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left bottom)
-		)
-		(uuid "85aa9e76-da72-43c8-a515-2df74dbb6c0a")
 	)
 	(text "JST Debug Connector"
 		(exclude_from_sim no)
 		(at 254 153.67 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
@@ -7497,17 +7917,19 @@
 		(effects
 			(font
 				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
 		(uuid "86cbb778-be31-4715-8845-c8c08818323c")
 	)
-	(text "Make sure R7 and R8 are close to RP2350\n"
+	(text "place close to RP2350\n"
 		(exclude_from_sim no)
-		(at 193.294 34.036 0)
+		(at 180.086 47.244 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 0.762 0.762)
 			)
 			(justify left bottom)
 		)
@@ -7526,7 +7948,7 @@
 		(uuid "066736b4-1594-4c95-9b43-786eeff2676f")
 	)
 	(junction
-		(at 201.93 229.87)
+		(at 111.76 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "08fdedca-88d0-4734-ae54-3d13d0f4061c")
@@ -7538,7 +7960,13 @@
 		(uuid "1208804d-acde-4113-a99c-1cbb93f9afbb")
 	)
 	(junction
-		(at 224.79 245.11)
+		(at 224.79 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12d4f24d-afbd-427b-9bdd-f6d6b3b3dd2e")
+	)
+	(junction
+		(at 134.62 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "16c71cd7-d66d-43be-ab55-fc3f39b7a426")
@@ -7568,19 +7996,25 @@
 		(uuid "339310b7-79db-4e15-bb0b-a51723f94b87")
 	)
 	(junction
-		(at 213.36 245.11)
+		(at 78.74 229.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3617ef15-4d87-47dd-aaea-82c5978b509d")
+	)
+	(junction
+		(at 123.19 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3a10ab0a-3052-4c92-8c6b-046ec99ceb86")
 	)
 	(junction
-		(at 270.51 229.87)
+		(at 180.34 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3b8752a3-4ab9-4f3e-92cd-ae88ec741dba")
 	)
 	(junction
-		(at 213.36 229.87)
+		(at 123.19 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "44fd151b-27d2-472a-aa3b-608976c3ffe5")
@@ -7598,13 +8032,13 @@
 		(uuid "51b9a610-1de1-4a1b-8ca8-ba60f610b070")
 	)
 	(junction
-		(at 224.79 229.87)
+		(at 134.62 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "59814a02-4c8b-42e6-8e1a-36317e601db0")
 	)
 	(junction
-		(at 247.65 245.11)
+		(at 157.48 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6582e1f2-f342-4c0c-af9a-b8984faa38d0")
@@ -7616,7 +8050,7 @@
 		(uuid "6c94333d-df21-4588-b6dd-941793b3a8fb")
 	)
 	(junction
-		(at 259.08 229.87)
+		(at 168.91 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6e04c5d1-d7ae-468d-91c2-9d0aa71e7090")
@@ -7634,7 +8068,7 @@
 		(uuid "723a46ba-706c-4972-9a25-f4384c05d139")
 	)
 	(junction
-		(at 236.22 245.11)
+		(at 146.05 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "740bdff5-d5c1-47c2-ae40-3bb49b033c76")
@@ -7658,13 +8092,13 @@
 		(uuid "7eb54f01-4bfc-4bbd-86b7-3ab9547e7a58")
 	)
 	(junction
-		(at 236.22 229.87)
+		(at 146.05 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8545a5a3-2d77-4a12-b7c7-6796d636abcc")
 	)
 	(junction
-		(at 270.51 245.11)
+		(at 180.34 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8ac8be12-9d3f-4911-b7d1-8f8a09d78d4f")
@@ -7700,13 +8134,13 @@
 		(uuid "a563d95c-a337-4c44-9131-d9284c7d1f6e")
 	)
 	(junction
-		(at 151.13 245.11)
+		(at 60.96 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a78668c1-26dc-4769-91b9-08c9d27cf096")
 	)
 	(junction
-		(at 247.65 229.87)
+		(at 157.48 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b4b50e37-c087-49b2-867b-fe99e053eeef")
@@ -7718,7 +8152,7 @@
 		(uuid "cfe6fbe4-cef5-4d4d-a9e7-85799373a9cd")
 	)
 	(junction
-		(at 259.08 245.11)
+		(at 168.91 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d2eff7bb-4940-4a1c-8f26-cc1186ecca62")
@@ -7742,7 +8176,7 @@
 		(uuid "d7843d9c-ef68-42ba-9a68-439f2e5bad9e")
 	)
 	(junction
-		(at 293.37 245.11)
+		(at 203.2 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dba007a4-d84a-4f75-92d6-b4916805113d")
@@ -7754,38 +8188,50 @@
 		(uuid "e7b1d328-dd6c-4395-9067-1a1dc722fda2")
 	)
 	(junction
-		(at 139.7 245.11)
+		(at 49.53 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e91f0669-a1cf-44dc-bfd0-441efb5dddfe")
 	)
 	(junction
-		(at 281.94 229.87)
+		(at 191.77 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f8ef8fd3-2b79-414f-ac06-5801254720c1")
 	)
 	(junction
-		(at 162.56 229.87)
+		(at 72.39 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fb728fdc-d3d1-4c82-820d-b8ab883eb871")
 	)
 	(junction
-		(at 281.94 245.11)
+		(at 191.77 245.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fd045b08-cf30-48db-a275-fa08a752a7f7")
 	)
 	(junction
-		(at 151.13 229.87)
+		(at 60.96 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fe5ddf37-0774-4dd3-bcfe-ebb510a4a6e0")
 	)
+	(no_connect
+		(at 158.75 125.73)
+		(uuid "ca85b8db-f50a-4919-9cdb-0332c7515bf3")
+	)
+	(no_connect
+		(at 158.75 130.81)
+		(uuid "2dc4a13f-a99e-4a73-b866-be58e7fc60c2")
+	)
+	(no_connect
+		(at 139.7 158.75)
+		(uuid "2341571d-807a-4c4f-b795-b4a1cbbefaf7")
+	)
 	(wire
 		(pts
-			(xy 201.93 234.95) (xy 201.93 229.87)
+			(xy 111.76 234.95) (xy 111.76 229.87)
 		)
 		(stroke
 			(width 0)
@@ -7875,7 +8321,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 240.03) (xy 281.94 245.11)
+			(xy 191.77 240.03) (xy 191.77 245.11)
 		)
 		(stroke
 			(width 0)
@@ -7915,7 +8361,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 240.03) (xy 293.37 245.11)
+			(xy 203.2 240.03) (xy 203.2 245.11)
 		)
 		(stroke
 			(width 0)
@@ -7945,7 +8391,17 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 229.87) (xy 151.13 234.95)
+			(xy 203.2 113.03) (xy 203.2 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d7a727d-5c46-48d3-9f9f-3fab8165de45")
+	)
+	(wire
+		(pts
+			(xy 60.96 229.87) (xy 60.96 234.95)
 		)
 		(stroke
 			(width 0)
@@ -7965,7 +8421,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 245.11) (xy 281.94 245.11)
+			(xy 203.2 245.11) (xy 191.77 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8002,16 +8458,6 @@
 			(type default)
 		)
 		(uuid "13703017-c5aa-4192-80b7-8af0107bc09e")
-	)
-	(wire
-		(pts
-			(xy 158.75 118.11) (xy 199.39 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13bf58bf-5717-4e90-9f0b-d07e166b01b3")
 	)
 	(wire
 		(pts
@@ -8065,7 +8511,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 115.57) (xy 173.99 115.57)
+			(xy 158.75 115.57) (xy 227.33 115.57)
 		)
 		(stroke
 			(width 0)
@@ -8125,7 +8571,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 228.6) (xy 193.04 229.87)
+			(xy 102.87 228.6) (xy 102.87 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8195,7 +8641,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 245.11) (xy 224.79 245.11)
+			(xy 146.05 245.11) (xy 134.62 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8265,7 +8711,17 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 229.87) (xy 224.79 229.87)
+			(xy 78.74 229.87) (xy 81.28 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "306b45d4-8672-408c-947f-cd376e25b077")
+	)
+	(wire
+		(pts
+			(xy 123.19 229.87) (xy 134.62 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8285,7 +8741,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 229.87) (xy 213.36 229.87)
+			(xy 111.76 229.87) (xy 123.19 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8295,7 +8751,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 229.87) (xy 162.56 234.95)
+			(xy 72.39 229.87) (xy 72.39 234.95)
 		)
 		(stroke
 			(width 0)
@@ -8345,7 +8801,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 229.87) (xy 139.7 234.95)
+			(xy 49.53 229.87) (xy 49.53 234.95)
 		)
 		(stroke
 			(width 0)
@@ -8355,7 +8811,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 229.87) (xy 201.93 229.87)
+			(xy 102.87 229.87) (xy 111.76 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8385,7 +8841,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 234.95) (xy 293.37 229.87)
+			(xy 203.2 234.95) (xy 203.2 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8395,7 +8851,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 240.03) (xy 224.79 245.11)
+			(xy 134.62 240.03) (xy 134.62 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8435,6 +8891,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 118.11) (xy 158.75 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48b13025-ae9a-44f0-a480-efa1227ec74f")
+	)
+	(wire
+		(pts
 			(xy 161.29 46.99) (xy 161.29 57.15)
 		)
 		(stroke
@@ -8465,7 +8931,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 240.03) (xy 201.93 245.11)
+			(xy 111.76 240.03) (xy 111.76 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8485,7 +8951,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 240.03) (xy 151.13 245.11)
+			(xy 60.96 240.03) (xy 60.96 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8555,7 +9021,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 229.87) (xy 281.94 229.87)
+			(xy 203.2 229.87) (xy 191.77 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8565,7 +9031,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 229.87) (xy 259.08 229.87)
+			(xy 157.48 229.87) (xy 168.91 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8575,7 +9041,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 240.03) (xy 247.65 245.11)
+			(xy 157.48 240.03) (xy 157.48 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8585,7 +9051,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 234.95) (xy 259.08 229.87)
+			(xy 168.91 234.95) (xy 168.91 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8615,7 +9081,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 245.11) (xy 213.36 245.11)
+			(xy 134.62 245.11) (xy 123.19 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8685,7 +9151,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 229.87) (xy 236.22 229.87)
+			(xy 134.62 229.87) (xy 146.05 229.87)
 		)
 		(stroke
 			(width 0)
@@ -8702,16 +9168,6 @@
 			(type default)
 		)
 		(uuid "6471f150-f7f1-4785-a82d-5d63cb428b8c")
-	)
-	(wire
-		(pts
-			(xy 158.75 133.35) (xy 173.99 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "664a8b2b-ea23-4a9d-9b0a-852f33bc9479")
 	)
 	(wire
 		(pts
@@ -8745,7 +9201,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 119.38) (xy 209.55 123.19)
+			(xy 209.55 113.03) (xy 209.55 123.19)
 		)
 		(stroke
 			(width 0)
@@ -8785,7 +9241,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 240.03) (xy 139.7 245.11)
+			(xy 49.53 240.03) (xy 49.53 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8835,7 +9291,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 245.11) (xy 236.22 245.11)
+			(xy 157.48 245.11) (xy 146.05 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8845,7 +9301,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 240.03) (xy 162.56 245.11)
+			(xy 72.39 240.03) (xy 72.39 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8855,7 +9311,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 240.03) (xy 259.08 245.11)
+			(xy 168.91 240.03) (xy 168.91 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8965,7 +9421,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 229.87) (xy 171.45 229.87)
+			(xy 72.39 229.87) (xy 78.74 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9035,23 +9491,23 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 158.75) (xy 139.7 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ab67559-8962-427e-87c8-28326a53dc06")
-	)
-	(wire
-		(pts
-			(xy 259.08 245.11) (xy 270.51 245.11)
+			(xy 168.91 245.11) (xy 180.34 245.11)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "8fdf4eeb-2d4d-4092-8410-6ea1139343c4")
+	)
+	(wire
+		(pts
+			(xy 237.49 115.57) (xy 232.41 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "906296c7-76c5-42da-b28a-8822f76502c4")
 	)
 	(wire
 		(pts
@@ -9145,7 +9601,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 240.03) (xy 236.22 245.11)
+			(xy 146.05 240.03) (xy 146.05 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9155,7 +9611,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 245.11) (xy 201.93 245.11)
+			(xy 123.19 245.11) (xy 111.76 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9225,7 +9681,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 245.11) (xy 270.51 245.11)
+			(xy 191.77 245.11) (xy 180.34 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9235,7 +9691,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 229.87) (xy 247.65 229.87)
+			(xy 146.05 229.87) (xy 157.48 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9255,7 +9711,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 234.95) (xy 213.36 229.87)
+			(xy 123.19 234.95) (xy 123.19 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9365,7 +9821,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 234.95) (xy 236.22 229.87)
+			(xy 146.05 234.95) (xy 146.05 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9395,7 +9851,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 125.73) (xy 173.99 125.73)
+			(xy 158.75 133.35) (xy 173.99 133.35)
 		)
 		(stroke
 			(width 0)
@@ -9405,7 +9861,7 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 228.6) (xy 171.45 229.87)
+			(xy 81.28 228.6) (xy 81.28 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9465,7 +9921,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 245.11) (xy 139.7 247.65)
+			(xy 49.53 245.11) (xy 49.53 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9505,7 +9961,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 229.87) (xy 270.51 229.87)
+			(xy 168.91 229.87) (xy 180.34 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9515,7 +9971,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 240.03) (xy 213.36 245.11)
+			(xy 123.19 240.03) (xy 123.19 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9555,7 +10011,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 229.87) (xy 162.56 229.87)
+			(xy 60.96 229.87) (xy 72.39 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9575,7 +10031,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 240.03) (xy 270.51 245.11)
+			(xy 180.34 240.03) (xy 180.34 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9585,17 +10041,7 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 130.81) (xy 173.99 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d0851b8b-47a7-4513-9caa-15858573d38b")
-	)
-	(wire
-		(pts
-			(xy 151.13 245.11) (xy 162.56 245.11)
+			(xy 60.96 245.11) (xy 72.39 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9655,7 +10101,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 234.95) (xy 247.65 229.87)
+			(xy 157.48 234.95) (xy 157.48 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9755,7 +10201,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 229.87) (xy 270.51 229.87)
+			(xy 191.77 229.87) (xy 180.34 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9795,7 +10241,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 229.87) (xy 151.13 229.87)
+			(xy 49.53 229.87) (xy 60.96 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9835,7 +10281,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 245.11) (xy 151.13 245.11)
+			(xy 49.53 245.11) (xy 60.96 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9895,16 +10341,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 232.41) (xy 129.54 237.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed86d658-978e-4802-96f5-980fcc3ed782")
-	)
-	(wire
-		(pts
 			(xy 158.75 107.95) (xy 173.99 107.95)
 		)
 		(stroke
@@ -9935,7 +10371,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 234.95) (xy 270.51 229.87)
+			(xy 180.34 234.95) (xy 180.34 229.87)
 		)
 		(stroke
 			(width 0)
@@ -9945,7 +10381,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 245.11) (xy 247.65 245.11)
+			(xy 168.91 245.11) (xy 157.48 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9955,7 +10391,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 229.87) (xy 281.94 234.95)
+			(xy 191.77 229.87) (xy 191.77 234.95)
 		)
 		(stroke
 			(width 0)
@@ -9995,7 +10431,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 234.95) (xy 224.79 229.87)
+			(xy 134.62 234.95) (xy 134.62 229.87)
 		)
 		(stroke
 			(width 0)
@@ -10045,7 +10481,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 245.11) (xy 293.37 246.38)
+			(xy 203.2 245.11) (xy 203.2 246.38)
 		)
 		(stroke
 			(width 0)
@@ -10064,12 +10500,12 @@
 		(uuid "ffee6eac-f298-4dff-bf1d-261a08e64ce9")
 	)
 	(label "XIN"
-		(at 116.84 173.99 90)
+		(at 116.84 173.99 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "057f543e-9120-4d3e-b734-fce9e1f59d33")
 	)
@@ -10114,12 +10550,12 @@
 		(uuid "291c86c2-69d1-407c-aad1-d1da7b056343")
 	)
 	(label "SWCLK"
-		(at 124.46 173.99 90)
+		(at 124.46 173.99 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "2ce796f2-568e-406b-8ee9-c7934fb8e4da")
 	)
@@ -10134,12 +10570,12 @@
 		(uuid "335c5b6f-9666-4bf0-a450-44c9d4b4e61a")
 	)
 	(label "RUN"
-		(at 129.54 173.99 90)
+		(at 129.54 173.99 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "367156ce-e507-4e99-9c93-24d76c97cca2")
 	)
@@ -10194,22 +10630,22 @@
 		(uuid "65cdb4d4-2406-4457-ad38-ff3dc8f59abd")
 	)
 	(label "SWD"
-		(at 127 173.99 90)
+		(at 127 173.99 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "8a92002c-dc57-4c71-a229-057a83c50f9e")
 	)
 	(label "XOUT"
-		(at 119.38 173.99 90)
+		(at 119.38 173.99 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "9243cfb9-c19a-4f9f-b300-e9427be248c8")
 	)
@@ -10222,6 +10658,16 @@
 			(justify left bottom)
 		)
 		(uuid "924ad937-68ff-4ec7-8565-22fa0d398e32")
+	)
+	(label "ADC_COIL_FILT"
+		(at 210.82 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a7143d0-db21-4cd0-9414-dd97ac4d5ac4")
 	)
 	(label "QSPI_SD2"
 		(at 107.95 66.04 270)
@@ -10313,19 +10759,19 @@
 		)
 		(uuid "fdbd0bea-4c9e-4132-ae8e-72659b0044a7")
 	)
-	(global_label "GPIO39"
+	(global_label "SWITCH_BRIAN_CHRIS"
 		(shape bidirectional)
-		(at 173.99 125.73 0)
+		(at 62.23 95.25 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "0a5f0dbd-bb73-4607-a0fe-3579ce599280")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 125.73 0)
+			(at 62.23 95.25 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10333,7 +10779,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -10361,7 +10807,7 @@
 			)
 		)
 	)
-	(global_label "GPIO43_ADC3"
+	(global_label "SWITCH_LOIS"
 		(shape bidirectional)
 		(at 173.99 110.49 0)
 		(fields_autoplaced yes)
@@ -10385,7 +10831,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_FLIPPER_RIGHT"
+	(global_label "LED_MATRIX_D6"
 		(shape bidirectional)
 		(at 62.23 123.19 180)
 		(fields_autoplaced yes)
@@ -10409,9 +10855,33 @@
 			)
 		)
 	)
+	(global_label "ADC_COIL_CURRENT"
+		(shape bidirectional)
+		(at 237.49 115.57 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1ab10510-f94b-475d-8d42-9694496bac5c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 237.49 115.57 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "COIL_ENABLE"
 		(shape bidirectional)
-		(at 173.99 138.43 0)
+		(at 173.99 135.89 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10421,7 +10891,7 @@
 		)
 		(uuid "1b02dc2d-7461-4b24-bb00-0a60ece2e406")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 138.43 0)
+			(at 173.99 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10481,30 +10951,6 @@
 			)
 		)
 	)
-	(global_label "SDA0"
-		(shape bidirectional)
-		(at 173.99 133.35 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1d72537a-fe3d-45dc-b602-ebc217709d69")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "USB_D-"
 		(shape bidirectional)
 		(at 201.93 38.1 0)
@@ -10529,19 +10975,19 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D3"
+	(global_label "GPIO33"
 		(shape bidirectional)
-		(at 62.23 97.79 180)
+		(at 173.99 140.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "1e023af6-e033-4101-8f0d-f9b88bded44b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.23 97.79 180)
+			(at 184.1678 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10549,11 +10995,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
-	(global_label "SWITCH_FLIPPER_LEFT"
+	(global_label "LED_MATRIX_D7"
 		(shape bidirectional)
 		(at 62.23 120.65 180)
 		(fields_autoplaced yes)
@@ -10577,7 +11023,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_PETER"
+	(global_label "LED_MATRIX_D0"
 		(shape bidirectional)
 		(at 62.23 140.97 180)
 		(fields_autoplaced yes)
@@ -10601,7 +11047,7 @@
 			)
 		)
 	)
-	(global_label "GPIO44_ADC4"
+	(global_label "SWITCH_SHOOTER"
 		(shape bidirectional)
 		(at 173.99 107.95 0)
 		(fields_autoplaced yes)
@@ -10625,7 +11071,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_START"
+	(global_label "LED_MATRIX_D5"
 		(shape bidirectional)
 		(at 62.23 125.73 180)
 		(fields_autoplaced yes)
@@ -10697,7 +11143,7 @@
 			)
 		)
 	)
-	(global_label "AUDIO_I2S_DIN"
+	(global_label "GPIO27"
 		(shape bidirectional)
 		(at 111.76 173.99 270)
 		(fields_autoplaced yes)
@@ -10721,7 +11167,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_SHOOTER"
+	(global_label "LED_MATRIX_D4"
 		(shape bidirectional)
 		(at 62.23 128.27 180)
 		(fields_autoplaced yes)
@@ -10769,7 +11215,7 @@
 			)
 		)
 	)
-	(global_label "GPIO11"
+	(global_label "SCL1"
 		(shape bidirectional)
 		(at 62.23 115.57 180)
 		(fields_autoplaced yes)
@@ -10817,7 +11263,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_LOIS"
+	(global_label "LED_MATRIX_D3"
 		(shape bidirectional)
 		(at 62.23 133.35 180)
 		(fields_autoplaced yes)
@@ -10841,7 +11287,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_CLK"
+	(global_label "SDA1"
 		(shape bidirectional)
 		(at 62.23 113.03 180)
 		(fields_autoplaced yes)
@@ -10889,7 +11335,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_BRIAN_CHRIS"
+	(global_label "LED_MATRIX_D1"
 		(shape bidirectional)
 		(at 62.23 138.43 180)
 		(fields_autoplaced yes)
@@ -10913,33 +11359,9 @@
 			)
 		)
 	)
-	(global_label "SCL0"
-		(shape bidirectional)
-		(at 173.99 130.81 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "79037952-8e6c-48f1-b9fe-a21c237b5b3e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "COIL_FAULT_N"
 		(shape bidirectional)
-		(at 173.99 135.89 0)
+		(at 173.99 138.43 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10949,7 +11371,7 @@
 		)
 		(uuid "7b900ede-5512-488d-ac54-308df7c586a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 135.89 0)
+			(at 173.99 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10987,17 +11409,17 @@
 	)
 	(global_label "STATUS_LED"
 		(shape bidirectional)
-		(at 173.99 140.97 0)
+		(at 62.23 97.79 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "87a773e4-0824-4aac-b8ff-eeb44037839c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 140.97 0)
+			(at 62.23 97.79 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11005,11 +11427,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
-	(global_label "GPIO42_ADC2"
+	(global_label "SWITCH_CHRIS_BRIAN"
 		(shape bidirectional)
 		(at 173.99 113.03 0)
 		(fields_autoplaced yes)
@@ -11033,7 +11455,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D5"
+	(global_label "GPIO7"
 		(shape bidirectional)
 		(at 62.23 102.87 180)
 		(fields_autoplaced yes)
@@ -11081,30 +11503,6 @@
 			)
 		)
 	)
-	(global_label "ADC_COIL_CURRENT"
-		(shape bidirectional)
-		(at 173.99 115.57 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9ae6dfc4-3592-4e2e-bb66-31c1a1ecd312")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 173.99 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "SERIAL_RX"
 		(shape bidirectional)
 		(at 92.71 66.04 90)
@@ -11129,7 +11527,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D0"
+	(global_label "SWITCH_MEG"
 		(shape bidirectional)
 		(at 90.17 66.04 90)
 		(fields_autoplaced yes)
@@ -11153,7 +11551,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D4"
+	(global_label "GPIO6"
 		(shape bidirectional)
 		(at 62.23 100.33 180)
 		(fields_autoplaced yes)
@@ -11177,7 +11575,7 @@
 			)
 		)
 	)
-	(global_label "GPIO47_ADC7"
+	(global_label "SWITCH_FLIPPER_LEFT"
 		(shape bidirectional)
 		(at 173.99 100.33 0)
 		(fields_autoplaced yes)
@@ -11198,30 +11596,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "SCL1"
-		(shape bidirectional)
-		(at 139.7 173.99 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ae29b850-e091-4fec-9a96-8dc2c62a4fb8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 139.7 173.99 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -11249,7 +11623,7 @@
 			)
 		)
 	)
-	(global_label "SDA1"
+	(global_label "AUDIO_I2S_DIN"
 		(shape bidirectional)
 		(at 137.16 173.99 270)
 		(fields_autoplaced yes)
@@ -11273,7 +11647,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D6"
+	(global_label "SDA0"
 		(shape bidirectional)
 		(at 62.23 107.95 180)
 		(fields_autoplaced yes)
@@ -11297,7 +11671,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_MEG"
+	(global_label "LED_MATRIX_CLK"
 		(shape bidirectional)
 		(at 62.23 143.51 180)
 		(fields_autoplaced yes)
@@ -11345,7 +11719,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D1"
+	(global_label "SWITCH_PETER"
 		(shape bidirectional)
 		(at 87.63 66.04 90)
 		(fields_autoplaced yes)
@@ -11369,7 +11743,7 @@
 			)
 		)
 	)
-	(global_label "SWITCH_CHRIS_BRIAN"
+	(global_label "LED_MATRIX_D2"
 		(shape bidirectional)
 		(at 62.23 135.89 180)
 		(fields_autoplaced yes)
@@ -11393,7 +11767,7 @@
 			)
 		)
 	)
-	(global_label "GPIO46_ADC6"
+	(global_label "SWITCH_FLIPPER_RIGHT"
 		(shape bidirectional)
 		(at 173.99 102.87 0)
 		(fields_autoplaced yes)
@@ -11441,7 +11815,7 @@
 			)
 		)
 	)
-	(global_label "GPIO38"
+	(global_label "PD_ALERT"
 		(shape bidirectional)
 		(at 173.99 128.27 0)
 		(fields_autoplaced yes)
@@ -11489,7 +11863,7 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D7"
+	(global_label "SCL0"
 		(shape bidirectional)
 		(at 62.23 110.49 180)
 		(fields_autoplaced yes)
@@ -11513,19 +11887,19 @@
 			)
 		)
 	)
-	(global_label "LED_MATRIX_D2"
+	(global_label "GPIO36"
 		(shape bidirectional)
-		(at 62.23 95.25 180)
+		(at 173.99 133.35 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "f31fa539-ee82-4160-a767-abe90af77201")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.23 95.25 180)
+			(at 184.1678 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11533,11 +11907,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
-	(global_label "GPIO45_ADC5"
+	(global_label "SWITCH_START"
 		(shape bidirectional)
 		(at 173.99 105.41 0)
 		(fields_autoplaced yes)
@@ -12912,6 +13286,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "YAG3086CT-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ec184c23-fa03-4e24-a026-f741cd14e9f0")
 		)
@@ -13191,6 +13576,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "YAG3086CT-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1dc7fa57-d713-4058-a762-7c59640a8b01")
 		)
@@ -13208,7 +13604,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 201.93 237.49 0)
+		(at 111.76 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13218,7 +13614,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eeee897")
 		(property "Reference" "C11"
-			(at 203.962 232.41 0)
+			(at 113.792 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13229,7 +13625,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 203.962 234.442 0)
+			(at 113.792 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13240,7 +13636,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13251,7 +13647,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13262,7 +13658,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13273,7 +13669,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 203.962 242.57 0)
+			(at 113.792 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13284,7 +13680,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 203.962 238.506 0)
+			(at 113.792 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13295,7 +13691,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 203.962 240.538 0)
+			(at 113.792 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13306,7 +13702,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 203.962 236.474 0)
+			(at 113.792 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13317,7 +13713,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13328,7 +13724,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13338,8 +13734,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 201.93 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13350,7 +13746,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13361,7 +13757,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13372,7 +13768,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13383,7 +13779,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13394,7 +13790,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13405,7 +13801,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13416,7 +13812,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13427,7 +13823,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13438,7 +13834,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 201.93 237.49 0)
+			(at 111.76 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13465,7 +13872,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 213.36 237.49 0)
+		(at 123.19 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13475,7 +13882,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eef00bb")
 		(property "Reference" "C12"
-			(at 215.392 232.41 0)
+			(at 125.222 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13486,7 +13893,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 215.392 234.442 0)
+			(at 125.222 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13497,7 +13904,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13508,7 +13915,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13519,7 +13926,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13530,7 +13937,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 215.392 242.57 0)
+			(at 125.222 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13541,7 +13948,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 215.392 238.506 0)
+			(at 125.222 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13552,7 +13959,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 215.392 240.538 0)
+			(at 125.222 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13563,7 +13970,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 215.392 236.474 0)
+			(at 125.222 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13574,7 +13981,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13585,7 +13992,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13595,8 +14002,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 213.36 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13607,7 +14014,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13618,7 +14025,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13629,7 +14036,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13640,7 +14047,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13651,7 +14058,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13662,7 +14069,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13673,7 +14080,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13684,7 +14091,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13695,7 +14102,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 213.36 237.49 0)
+			(at 123.19 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13722,7 +14140,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 224.79 237.49 0)
+		(at 134.62 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13732,7 +14150,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eef0473")
 		(property "Reference" "C13"
-			(at 226.822 232.41 0)
+			(at 136.652 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13743,7 +14161,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 226.822 234.442 0)
+			(at 136.652 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13754,7 +14172,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13765,7 +14183,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13776,7 +14194,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13787,7 +14205,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 226.822 242.57 0)
+			(at 136.652 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13798,7 +14216,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 226.822 238.506 0)
+			(at 136.652 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13809,7 +14227,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 226.822 240.538 0)
+			(at 136.652 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13820,7 +14238,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 226.822 236.474 0)
+			(at 136.652 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13831,7 +14249,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13842,7 +14260,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13852,8 +14270,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 224.79 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13864,7 +14282,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13875,7 +14293,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13886,7 +14304,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13897,7 +14315,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13908,7 +14326,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13919,7 +14337,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13930,7 +14348,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13941,7 +14359,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13952,7 +14370,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 224.79 237.49 0)
+			(at 134.62 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13979,7 +14408,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 236.22 237.49 0)
+		(at 146.05 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13989,7 +14418,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eef0994")
 		(property "Reference" "C14"
-			(at 238.252 232.41 0)
+			(at 148.082 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14000,7 +14429,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 238.252 234.442 0)
+			(at 148.082 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14011,7 +14440,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14022,7 +14451,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14033,7 +14462,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14044,7 +14473,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 238.252 242.57 0)
+			(at 148.082 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14055,7 +14484,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 238.252 238.506 0)
+			(at 148.082 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14066,7 +14495,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 238.252 240.538 0)
+			(at 148.082 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14077,7 +14506,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 238.252 236.474 0)
+			(at 148.082 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14088,7 +14517,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14099,7 +14528,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14109,8 +14538,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 236.22 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14121,7 +14550,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14132,7 +14561,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14143,7 +14572,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14154,7 +14583,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14165,7 +14594,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14176,7 +14605,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14187,7 +14616,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14198,7 +14627,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14209,7 +14638,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 236.22 237.49 0)
+			(at 146.05 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14236,7 +14676,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 247.65 237.49 0)
+		(at 157.48 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14246,7 +14686,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eef89b3")
 		(property "Reference" "C15"
-			(at 249.682 232.41 0)
+			(at 159.512 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14257,7 +14697,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 249.682 234.442 0)
+			(at 159.512 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14268,7 +14708,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14279,7 +14719,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14290,7 +14730,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14301,7 +14741,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 249.682 242.57 0)
+			(at 159.512 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14312,7 +14752,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 249.682 238.506 0)
+			(at 159.512 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14323,7 +14763,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 249.682 240.538 0)
+			(at 159.512 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14334,7 +14774,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 249.682 236.474 0)
+			(at 159.512 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14345,7 +14785,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14356,7 +14796,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14366,8 +14806,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 247.65 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14378,7 +14818,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14389,7 +14829,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14400,7 +14840,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14411,7 +14851,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14422,7 +14862,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14433,7 +14873,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14444,7 +14884,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14455,7 +14895,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14466,7 +14906,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 247.65 237.49 0)
+			(at 157.48 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14493,7 +14944,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 259.08 237.49 0)
+		(at 168.91 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14503,7 +14954,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005eef89bd")
 		(property "Reference" "C16"
-			(at 261.112 232.41 0)
+			(at 170.942 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14514,7 +14965,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 261.112 234.442 0)
+			(at 170.942 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14525,7 +14976,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14536,7 +14987,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14547,7 +14998,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14558,7 +15009,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 261.112 242.57 0)
+			(at 170.942 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14569,7 +15020,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 261.112 238.506 0)
+			(at 170.942 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14580,7 +15031,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 261.112 240.538 0)
+			(at 170.942 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14591,7 +15042,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 261.112 236.474 0)
+			(at 170.942 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14602,7 +15053,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14613,7 +15064,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14623,8 +15074,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 259.08 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14635,7 +15086,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14646,7 +15097,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14657,7 +15108,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14668,7 +15119,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14679,7 +15130,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14690,7 +15141,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14701,7 +15152,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14712,7 +15163,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14723,7 +15174,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 259.08 237.49 0)
+			(at 168.91 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14750,7 +15212,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Mechanical | Mounting_Holes/RP-01HF5R-LCTEJS")
-		(at 41.91 227.33 0)
+		(at 241.3 231.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14760,7 +15222,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005ef4c292")
 		(property "Reference" "MH1"
-			(at 44.45 226.06 0)
+			(at 243.84 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14770,8 +15232,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NPTH FD2.75mm SM3.15mm KO6mm"
-			(at 44.45 228.6 0)
+		(property "Value" "#6 screw, NPTH 3.7mm"
+			(at 243.84 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14781,8 +15243,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPI_COMPILED:none_mh_npth_fd2p75mm_sm3p15mm_ko6mm"
-			(at 41.91 227.33 0)
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14793,7 +15255,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Mechanical\\Mounting_Holes\\NONE_MH_NPTH_FD2P75MM_SM3P15MM_KO6MM\\datasheets"
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14803,8 +15265,8 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole, NPTH, Finished Dia=2.75mm, Soldermask Dia=3.15mm, Keep Out Dia=6mm"
-			(at 41.91 227.33 0)
+		(property "Description" "Mounting hole for #6 wood screw, NPTH, Finished Dia=3.7mm, Keep Out Dia=8mm"
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14815,7 +15277,7 @@
 			)
 		)
 		(property "part_uid" "RP-01HF5R-LCTEJS"
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14826,7 +15288,7 @@
 			)
 		)
 		(property "manufacturer" "None"
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14837,7 +15299,7 @@
 			)
 		)
 		(property "manufacturer_pn" "MH_NPTH_FD2P75MM_SM3P15MM_KO6MM"
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14848,7 +15310,7 @@
 			)
 		)
 		(property "packaging" ""
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14859,7 +15321,7 @@
 			)
 		)
 		(property "packaging_qty" ""
-			(at 41.91 227.33 0)
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14869,8 +15331,8 @@
 				)
 			)
 		)
-		(property "size" "FD2.75mm SM3.15mm KO6mm"
-			(at 41.91 227.33 0)
+		(property "size" "FD3.7mm KO8mm"
+			(at 241.3 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14891,7 +15353,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Mechanical | Mounting_Holes/RP-01HF5R-LCTEJS")
-		(at 41.91 232.41 0)
+		(at 241.3 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14901,7 +15363,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005ef4cf1f")
 		(property "Reference" "MH2"
-			(at 44.45 231.14 0)
+			(at 243.84 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14911,8 +15373,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NPTH FD2.75mm SM3.15mm KO6mm"
-			(at 44.45 233.68 0)
+		(property "Value" "#6 screw, NPTH 3.7mm"
+			(at 243.84 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14922,8 +15384,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPI_COMPILED:none_mh_npth_fd2p75mm_sm3p15mm_ko6mm"
-			(at 41.91 232.41 0)
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14934,7 +15396,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Mechanical\\Mounting_Holes\\NONE_MH_NPTH_FD2P75MM_SM3P15MM_KO6MM\\datasheets"
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14944,8 +15406,8 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole, NPTH, Finished Dia=2.75mm, Soldermask Dia=3.15mm, Keep Out Dia=6mm"
-			(at 41.91 232.41 0)
+		(property "Description" "Mounting hole for #6 wood screw, NPTH, Finished Dia=3.7mm, Keep Out Dia=8mm"
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14956,7 +15418,7 @@
 			)
 		)
 		(property "part_uid" "RP-01HF5R-LCTEJS"
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14967,7 +15429,7 @@
 			)
 		)
 		(property "manufacturer" "None"
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14978,7 +15440,7 @@
 			)
 		)
 		(property "manufacturer_pn" "MH_NPTH_FD2P75MM_SM3P15MM_KO6MM"
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14989,7 +15451,7 @@
 			)
 		)
 		(property "packaging" ""
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15000,7 +15462,7 @@
 			)
 		)
 		(property "packaging_qty" ""
-			(at 41.91 232.41 0)
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15010,8 +15472,8 @@
 				)
 			)
 		)
-		(property "size" "FD2.75mm SM3.15mm KO6mm"
-			(at 41.91 232.41 0)
+		(property "size" "FD3.7mm KO8mm"
+			(at 241.3 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15032,7 +15494,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Mechanical | Mounting_Holes/RP-01HF5R-LCTEJS")
-		(at 41.91 237.49 0)
+		(at 241.3 241.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15042,7 +15504,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005ef4d323")
 		(property "Reference" "MH3"
-			(at 44.45 236.22 0)
+			(at 243.84 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15052,8 +15514,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NPTH FD2.75mm SM3.15mm KO6mm"
-			(at 44.45 238.76 0)
+		(property "Value" "#6 screw, NPTH 3.7mm"
+			(at 243.84 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15063,8 +15525,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RPI_COMPILED:none_mh_npth_fd2p75mm_sm3p15mm_ko6mm"
-			(at 41.91 237.49 0)
+		(property "Footprint" "MountingHole:MountingHole_3.7mm"
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15075,7 +15537,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Mechanical\\Mounting_Holes\\NONE_MH_NPTH_FD2P75MM_SM3P15MM_KO6MM\\datasheets"
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15085,8 +15547,8 @@
 				)
 			)
 		)
-		(property "Description" "Mounting Hole, NPTH, Finished Dia=2.75mm, Soldermask Dia=3.15mm, Keep Out Dia=6mm"
-			(at 41.91 237.49 0)
+		(property "Description" "Mounting hole for #6 wood screw, NPTH, Finished Dia=3.7mm, Keep Out Dia=8mm"
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15097,7 +15559,7 @@
 			)
 		)
 		(property "part_uid" "RP-01HF5R-LCTEJS"
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15108,7 +15570,7 @@
 			)
 		)
 		(property "manufacturer" "None"
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15119,7 +15581,7 @@
 			)
 		)
 		(property "manufacturer_pn" "MH_NPTH_FD2P75MM_SM3P15MM_KO6MM"
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15130,7 +15592,7 @@
 			)
 		)
 		(property "packaging" ""
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15141,7 +15603,7 @@
 			)
 		)
 		(property "packaging_qty" ""
-			(at 41.91 237.49 0)
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15151,8 +15613,8 @@
 				)
 			)
 		)
-		(property "size" "FD2.75mm SM3.15mm KO6mm"
-			(at 41.91 237.49 0)
+		(property "size" "FD3.7mm KO8mm"
+			(at 241.3 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15166,147 +15628,6 @@
 			(project "stewie-board"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
 					(reference "MH3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RPI_DB:Mechanical | Mounting_Holes/RP-01HF5R-LCTEJS")
-		(at 41.91 242.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005ef4d57b")
-		(property "Reference" "MH4"
-			(at 44.45 241.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "NPTH FD2.75mm SM3.15mm KO6mm"
-			(at 44.45 243.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "RPI_COMPILED:none_mh_npth_fd2p75mm_sm3p15mm_ko6mm"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Mechanical\\Mounting_Holes\\NONE_MH_NPTH_FD2P75MM_SM3P15MM_KO6MM\\datasheets"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Mounting Hole, NPTH, Finished Dia=2.75mm, Soldermask Dia=3.15mm, Keep Out Dia=6mm"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "part_uid" "RP-01HF5R-LCTEJS"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manufacturer" "None"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manufacturer_pn" "MH_NPTH_FD2P75MM_SM3P15MM_KO6MM"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "packaging" ""
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "packaging_qty" ""
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "size" "FD2.75mm SM3.15mm KO6mm"
-			(at 41.91 242.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "stewie-board"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
-					(reference "MH4")
 					(unit 1)
 				)
 			)
@@ -15433,7 +15754,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Murata"
+		(property "manufacturer" "Taiyo Yuden"
 			(at 209.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -15444,7 +15765,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM21BR61C106KE15L"
+		(property "manufacturer_pn" "EMK212ABJ106KD-T"
 			(at 209.55 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -15565,6 +15886,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "587-2980-1-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ffe0971f-113f-4544-8901-263fe84029f7")
 		)
@@ -15582,7 +15914,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 293.37 237.49 0)
+		(at 203.2 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15592,7 +15924,7 @@
 		(dnp no)
 		(uuid "089b1a98-60ab-442e-ac76-5b20fc6b7bdf")
 		(property "Reference" "C19"
-			(at 295.402 232.41 0)
+			(at 205.232 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15603,7 +15935,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 295.402 234.442 0)
+			(at 205.232 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15614,7 +15946,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15625,7 +15957,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15636,7 +15968,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15647,7 +15979,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 295.402 242.57 0)
+			(at 205.232 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15658,7 +15990,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 295.402 238.506 0)
+			(at 205.232 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15669,7 +16001,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 295.402 240.538 0)
+			(at 205.232 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15680,7 +16012,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 295.402 236.474 0)
+			(at 205.232 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15691,7 +16023,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15702,7 +16034,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15712,8 +16044,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 293.37 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15724,7 +16056,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15735,7 +16067,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15746,7 +16078,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15757,7 +16089,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15768,7 +16100,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15779,7 +16111,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15790,7 +16122,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15801,7 +16133,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15812,7 +16144,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 293.37 237.49 0)
+			(at 203.2 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15998,7 +16341,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 162.56 237.49 0)
+		(at 72.39 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16008,7 +16351,7 @@
 		(dnp no)
 		(uuid "100d8571-a9e8-4bae-8312-52aa7ac38044")
 		(property "Reference" "C10"
-			(at 164.592 232.41 0)
+			(at 74.422 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16019,7 +16362,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 164.592 234.442 0)
+			(at 74.422 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16030,7 +16373,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16041,7 +16384,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16052,7 +16395,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16063,7 +16406,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 164.592 242.57 0)
+			(at 74.422 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16074,7 +16417,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 164.592 238.506 0)
+			(at 74.422 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16085,7 +16428,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 164.592 240.538 0)
+			(at 74.422 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16096,7 +16439,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 164.592 236.474 0)
+			(at 74.422 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16107,7 +16450,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16118,7 +16461,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16128,8 +16471,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 162.56 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16140,7 +16483,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16151,7 +16494,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16162,7 +16505,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16173,7 +16516,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16184,7 +16527,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16195,7 +16538,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16206,7 +16549,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16217,7 +16560,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16228,7 +16571,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 162.56 237.49 0)
+			(at 72.39 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16248,6 +16602,124 @@
 			(project "stewie-board"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small_US")
+		(at 229.87 115.57 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12fdb9db-6205-4414-aed4-f7ceec012f42")
+		(property "Reference" "R59"
+			(at 228.346 112.522 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 229.362 118.618 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at -389.89 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at -389.89 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at -389.89 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "manufacturer" "Yageo"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manufacturer_pn" "RC0603FR-071KL"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "311-1.00KHRCT-ND"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad2fa1a1-99ef-421e-b5e1-8bb663113ffb")
+		)
+		(pin "2"
+			(uuid "b1a13f0b-52c7-4937-b97c-c9e9f588bf92")
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -16766,7 +17238,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 270.51 237.49 0)
+		(at 180.34 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16776,7 +17248,7 @@
 		(dnp no)
 		(uuid "258c4816-45ff-4431-9120-72ed127013b5")
 		(property "Reference" "C17"
-			(at 272.542 232.41 0)
+			(at 182.372 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16787,7 +17259,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 272.542 234.442 0)
+			(at 182.372 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16798,7 +17270,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16809,7 +17281,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16820,7 +17292,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16831,7 +17303,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 272.542 242.57 0)
+			(at 182.372 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16842,7 +17314,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 272.542 238.506 0)
+			(at 182.372 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16853,7 +17325,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 272.542 240.538 0)
+			(at 182.372 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16864,7 +17336,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 272.542 236.474 0)
+			(at 182.372 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16875,7 +17347,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16886,7 +17358,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16896,8 +17368,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 270.51 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16908,7 +17380,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16919,7 +17391,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16930,7 +17402,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16941,7 +17413,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16952,7 +17424,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16963,7 +17435,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16974,7 +17446,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16985,7 +17457,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16996,7 +17468,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 270.51 237.49 0)
+			(at 180.34 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17981,6 +18464,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "311-33.0LRCT-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a7ba0437-9c80-484f-9552-1284230006ee")
 		)
@@ -18239,6 +18733,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "490-5915-1-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bb2b3b8b-2571-4ad9-8ff1-ef7cb5ae601a")
 		)
@@ -18255,8 +18760,90 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 224.79 120.65 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56ad61ad-8201-4c07-973a-715ac2caf419")
+		(property "Reference" "#PWR0168"
+			(at 224.79 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 224.79 125.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 462.28 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 462.28 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 462.28 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "91abcb1a-7d65-4955-a7fa-2829bf124dd6")
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
+					(reference "#PWR0168")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "RPI - Power:GND")
-		(at 139.7 247.65 0)
+		(at 49.53 247.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18266,7 +18853,7 @@
 		(dnp no)
 		(uuid "59b2e36a-2d44-46bd-9766-eb99e2b3298c")
 		(property "Reference" "#PWR31"
-			(at 139.7 254 0)
+			(at 49.53 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18277,7 +18864,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 139.7 251.587 0)
+			(at 49.53 251.587 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -18287,7 +18874,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 247.65 0)
+			(at 49.53 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18298,7 +18885,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 247.65 0)
+			(at 49.53 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18309,7 +18896,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 247.65 0)
+			(at 49.53 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18326,6 +18913,124 @@
 			(project "stewie-board"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
 					(reference "#PWR31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small_US")
+		(at 224.79 118.11 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a3b04c6-570a-422b-ac53-d1cf6e692456")
+		(property "Reference" "C66"
+			(at 221.996 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10n"
+			(at 221.996 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at -410.21 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at -410.21 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at -410.21 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "manufacturer" "Yageo"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manufacturer_pn" "CC0603KRX7R9BB103"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "311-1085-1-ND"
+			(at 516.89 -57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d1b2025-ad23-439f-abcf-9daf5c544877")
+		)
+		(pin "2"
+			(uuid "e282ad4d-4bb5-405b-a8a8-1ef81000fd40")
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
+					(reference "C66")
 					(unit 1)
 				)
 			)
@@ -18564,6 +19269,17 @@
 		)
 		(property "z_height_nom" "0.5mm"
 			(at 266.7 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-5888-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18909,6 +19625,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "490-5915-1-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7c92b7ce-0038-4e2b-bcde-67fb16ce106f")
 		)
@@ -19245,6 +19972,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "490-5915-1-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "873c0c87-f126-458d-9e51-9475f15f7a9c")
 		)
@@ -19262,7 +20000,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:PWR_NET")
-		(at 199.39 118.11 0)
+		(at 203.2 113.03 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -19273,7 +20011,7 @@
 		(dnp no)
 		(uuid "737ebddd-4e3e-49df-a1a9-d875ed375354")
 		(property "Reference" "#PWR13"
-			(at 199.39 121.92 0)
+			(at 203.2 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19284,7 +20022,7 @@
 			)
 		)
 		(property "Value" "+1V1"
-			(at 199.39 114.3 0)
+			(at 203.2 109.22 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -19294,7 +20032,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 118.11 0)
+			(at 203.2 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19305,7 +20043,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 118.11 0)
+			(at 203.2 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19316,7 +20054,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 199.39 118.11 0)
+			(at 203.2 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19417,7 +20155,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:PWR_NET")
-		(at 171.45 228.6 0)
+		(at 81.28 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19427,7 +20165,7 @@
 		(dnp no)
 		(uuid "81701cb7-44d0-445b-99a5-4b9d9128e7b3")
 		(property "Reference" "#PWR28"
-			(at 171.45 232.41 0)
+			(at 81.28 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19438,7 +20176,7 @@
 			)
 		)
 		(property "Value" "+1V1"
-			(at 171.45 224.79 0)
+			(at 81.28 224.79 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -19448,7 +20186,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 171.45 228.6 0)
+			(at 81.28 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19459,7 +20197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 171.45 228.6 0)
+			(at 81.28 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19470,7 +20208,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 171.45 228.6 0)
+			(at 81.28 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19494,7 +20232,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 151.13 237.49 0)
+		(at 60.96 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19504,7 +20242,7 @@
 		(dnp no)
 		(uuid "85d81407-3ee5-431c-a79c-28109cdb6b7a")
 		(property "Reference" "C9"
-			(at 153.162 232.41 0)
+			(at 62.992 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19515,7 +20253,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 153.162 234.442 0)
+			(at 62.992 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19526,7 +20264,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19537,7 +20275,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19548,7 +20286,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19559,7 +20297,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 153.162 242.57 0)
+			(at 62.992 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19570,7 +20308,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 153.162 238.506 0)
+			(at 62.992 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19581,7 +20319,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 153.162 240.538 0)
+			(at 62.992 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19592,7 +20330,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 153.162 236.474 0)
+			(at 62.992 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19603,7 +20341,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19614,7 +20352,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19624,8 +20362,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 151.13 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19636,7 +20374,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19647,7 +20385,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19658,7 +20396,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19669,7 +20407,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19680,7 +20418,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19691,7 +20429,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19702,7 +20440,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19713,7 +20451,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19724,7 +20462,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 151.13 237.49 0)
+			(at 60.96 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19751,7 +20500,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:PWR_NET")
-		(at 209.55 119.38 0)
+		(at 209.55 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19761,7 +20510,7 @@
 		(dnp no)
 		(uuid "87b42bed-da6c-498c-9c03-8406a27f6835")
 		(property "Reference" "#PWR14"
-			(at 209.55 123.19 0)
+			(at 209.55 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19772,7 +20521,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 209.55 115.57 0)
+			(at 209.55 109.22 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -19782,7 +20531,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 209.55 119.38 0)
+			(at 209.55 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19793,7 +20542,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 119.38 0)
+			(at 209.55 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19804,7 +20553,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 209.55 119.38 0)
+			(at 209.55 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19835,7 +20584,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "884ae3bc-99eb-4fdb-b3f2-64a63d4d0125")
 		(property "Reference" "J1"
@@ -19972,6 +20721,17 @@
 		)
 		(property "z_height_nom" "2.95mm"
 			(at 278.13 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "455-SM03B-SRSS-TBCT-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20269,6 +21029,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "311-1.00KLRCT-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "010a173d-90f1-406a-b06a-7a6c409276d2")
 		)
@@ -20279,89 +21050,6 @@
 			(project "stewie-board"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
 					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 129.54 237.49 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9359b07b-4455-4717-b256-8385ee82ddb5")
-		(property "Reference" "#FLG1"
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "c49a7822-b305-42b7-94f9-2caf96883080")
-		)
-		(instances
-			(project "stewie-board"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
-					(reference "#FLG1")
 					(unit 1)
 				)
 			)
@@ -20451,7 +21139,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 139.7 237.49 0)
+		(at 49.53 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20461,7 +21149,7 @@
 		(dnp no)
 		(uuid "9c77ddd7-0f01-4a10-8d25-561e0b821e2b")
 		(property "Reference" "C8"
-			(at 141.732 232.41 0)
+			(at 51.562 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20472,7 +21160,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 141.732 234.442 0)
+			(at 51.562 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20483,7 +21171,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20494,7 +21182,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20505,7 +21193,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20516,7 +21204,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 141.732 242.57 0)
+			(at 51.562 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20527,7 +21215,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 141.732 238.506 0)
+			(at 51.562 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20538,7 +21226,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 141.732 240.538 0)
+			(at 51.562 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20549,7 +21237,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 141.732 236.474 0)
+			(at 51.562 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20560,7 +21248,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20571,7 +21259,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20581,8 +21269,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 139.7 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20593,7 +21281,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20604,7 +21292,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20615,7 +21303,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20626,7 +21314,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20637,7 +21325,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20648,7 +21336,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20659,7 +21347,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20670,7 +21358,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20681,7 +21369,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 139.7 237.49 0)
+			(at 49.53 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21333,87 +22032,6 @@
 		)
 	)
 	(symbol
-		(lib_id "RPI - Power:PWR_NET")
-		(at 129.54 232.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c1b44682-5b15-4099-b595-5fb80d1a85b0")
-		(property "Reference" "#PWR27"
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+1V1"
-			(at 129.54 227.97 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 232.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "89702956-2360-4921-a444-b1a62f0a2ca4")
-		)
-		(instances
-			(project "stewie-board"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
-					(reference "#PWR27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "RPI_DB:Resistors | Chip | M1005/RP-019A1P-4Y4V63")
 		(at 344.17 149.86 90)
 		(unit 1)
@@ -21778,7 +22396,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "RP2354B"
+		(property "manufacturer_pn" "SC1512(13)-A4"
 			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -21868,6 +22486,17 @@
 		)
 		(property "size" "10x10x0.85mm"
 			(at 118.11 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "2648-SC1512(13)-A4CT-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22131,7 +22760,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:GND")
-		(at 293.37 246.38 0)
+		(at 203.2 246.38 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -22142,7 +22771,7 @@
 		(dnp no)
 		(uuid "ccf149ce-be51-4c42-ba2c-0cd8aaf1e389")
 		(property "Reference" "#PWR30"
-			(at 293.37 252.73 0)
+			(at 203.2 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22153,7 +22782,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 293.37 250.317 0)
+			(at 203.2 250.317 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -22163,7 +22792,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 293.37 246.38 0)
+			(at 203.2 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22174,7 +22803,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 293.37 246.38 0)
+			(at 203.2 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22185,7 +22814,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 293.37 246.38 0)
+			(at 203.2 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22209,7 +22838,7 @@
 	)
 	(symbol
 		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
-		(at 281.94 237.49 0)
+		(at 191.77 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22219,7 +22848,7 @@
 		(dnp no)
 		(uuid "d207a733-52ff-49cd-b204-47a4b118718a")
 		(property "Reference" "C18"
-			(at 283.972 232.41 0)
+			(at 193.802 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22230,7 +22859,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 283.972 234.442 0)
+			(at 193.802 234.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22241,7 +22870,7 @@
 			)
 		)
 		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22252,7 +22881,7 @@
 			)
 		)
 		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22263,7 +22892,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22274,7 +22903,7 @@
 			)
 		)
 		(property "package" "M1005"
-			(at 283.972 242.57 0)
+			(at 193.802 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22285,7 +22914,7 @@
 			)
 		)
 		(property "voltage" "25V"
-			(at 283.972 238.506 0)
+			(at 193.802 238.506 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22296,7 +22925,7 @@
 			)
 		)
 		(property "dielectric" "X7R"
-			(at 283.972 240.538 0)
+			(at 193.802 240.538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22307,7 +22936,7 @@
 			)
 		)
 		(property "tolerance" "10%"
-			(at 283.972 236.474 0)
+			(at 193.802 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22318,7 +22947,7 @@
 			)
 		)
 		(property "part_uid" "RP-01BJ9Y-KRGF41"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22329,7 +22958,7 @@
 			)
 		)
 		(property "manufacturer" "Murata"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22339,8 +22968,8 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
-			(at 281.94 237.49 0)
+		(property "manufacturer_pn" "GCM155R71E104KE02D"
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22351,7 +22980,7 @@
 			)
 		)
 		(property "packaging" "180mm paper taping"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22362,7 +22991,7 @@
 			)
 		)
 		(property "packaging_qty" "10000"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22373,7 +23002,7 @@
 			)
 		)
 		(property "temp_coefficient" "X7R"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22384,7 +23013,7 @@
 			)
 		)
 		(property "operating_temp_max" "+125C"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22395,7 +23024,7 @@
 			)
 		)
 		(property "operating_temp_min" "-55C"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22406,7 +23035,7 @@
 			)
 		)
 		(property "material" "Ceramic"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22417,7 +23046,7 @@
 			)
 		)
 		(property "size" "1.0x0.5x0.5mm"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22428,7 +23057,7 @@
 			)
 		)
 		(property "capacitance" "100n"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22439,7 +23068,18 @@
 			)
 		)
 		(property "z_height_nom" "0.5mm"
-			(at 281.94 237.49 0)
+			(at 191.77 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-16431-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22459,6 +23099,89 @@
 			(project "stewie-board"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
 					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 78.74 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4650a75-cb3b-42bb-8fee-9be396bfd0f1")
+		(property "Reference" "#FLG01"
+			(at 78.74 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 78.74 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 78.74 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 78.74 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "88883822-e270-4d01-a448-099dfe61172f")
+		)
+		(instances
+			(project "stewie-board"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/710a53c2-4c7c-4a72-9a9a-55376fb81073"
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -22543,7 +23266,7 @@
 	)
 	(symbol
 		(lib_id "RPI - Power:PWR_NET")
-		(at 193.04 228.6 0)
+		(at 102.87 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22553,7 +23276,7 @@
 		(dnp no)
 		(uuid "d6c7492e-02ee-4598-8d09-5e60d2234f22")
 		(property "Reference" "#PWR29"
-			(at 193.04 232.41 0)
+			(at 102.87 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22564,7 +23287,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 193.04 224.79 0)
+			(at 102.87 224.79 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -22574,7 +23297,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 228.6 0)
+			(at 102.87 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22585,7 +23308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 228.6 0)
+			(at 102.87 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22596,7 +23319,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 228.6 0)
+			(at 102.87 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22861,6 +23584,17 @@
 				)
 			)
 		)
+		(property "digikey_pn" "535-AOTA-B201610S3R3-101-TCT-ND"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "55140628-8470-4196-be71-839e6ee97452")
 		)
@@ -23107,6 +23841,17 @@
 		)
 		(property "freq_stability" "30ppm"
 			(at 276.86 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "535-ABM8-272-T3CT-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23682,6 +24427,17 @@
 		)
 		(property "z_height_nom" "0.5mm"
 			(at 266.7 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "digikey_pn" "490-5888-1-ND"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

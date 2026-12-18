@@ -1,0 +1,19 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: EVAL_SCS007V1_V.2.PcbDoc   16/05/2025  13:59:38
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : EVAL_SCS007V1_V1.2-RoundHoles.TXT
+ASCII SlotHoles File : EVAL_SCS007V1_V1.2-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.4mm (16mil)                                             Round             559       PTH        949.54mm (37.38inch)
+T2      0.6mm (24mil)                                             Slot              4         PTH        38.42mm (1.51inch)
+T3      1.016mm (40mil)                                           Round             70        PTH        386.12mm (15.20inch)
+T4      1.1mm (43mil)                                             Round             8         PTH        25.65mm (1.01inch)
+T5      3.2mm (126mil)                                            Round             4         PTH        139.17mm (5.48inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              645
+
+Total Processing Time (hh:mm:ss) : 00:00:00
