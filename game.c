@@ -23,10 +23,17 @@
 #define SCORE_COLUMN        100
 #define SCORE_ALL_FAMILY    500
 #define SCORE_ALL_LAMPS    1000
+#define SCORE_QUICK_DRAW    500
 
 #define PETER_SECONDS        30
 #define CHRIS_COLUMN_MS    5000
+#define LOIS_ENERGY           8   // shots of flipper energy in lois mode
+#define LOIS_MIN_POWER     0.40f  // pull-in at the last unit of energy, tune on the bench
+#define BRIAN_FLASH_MS      600   // quick draw: the column flashes 3 times, then "draw"
+#define BRIAN_DRAW_MS      5000   // after "draw" (and the launch), time to hit it
 #define START_CYCLE_MS      400
+#define PROMPT_MIN_MS       4000  // start mode: "start a mode" every 4..6 s
+#define PROMPT_MAX_MS       6000
 #define LOOP_TIMEOUT_MS    1000   // both loop optos must trip within this
 #define SHOOTER_PULSE_MS    100
 #define AUTO_PLUNGE_MS     1000
@@ -63,6 +70,13 @@ static const shotInfo_t shots[ SHOT_QTY ] = {
 
 static int lit[ SHOT_QTY ];   // lamps lit per column (bitmask)
 static int chrisColumn = 0;   // chris mode: the lit column
+static int loisEnergy = 0;    // lois mode: shots left before the flippers die
+
+// brian mode, quick draw: flippers and lights out until the ball drains to
+// the shooter lane, then the countdown, then "draw" and the launch
+typedef enum { BRIAN_WAIT_DRAIN, BRIAN_COUNTDOWN, BRIAN_DRAW } brianState_t;
+static brianState_t brianState = BRIAN_WAIT_DRAIN;
+static int brianColumn = 0;
 
 static int fullColumn(shot_t s) {
     return (1 << shots[s].lamps) - 1;
@@ -185,6 +199,42 @@ static void gameTimer(timerEvent id, uint16_t state) {
 }
 
 //////////////////////////////////////////////////////////////////////////
+// lois: flipper energy. full power at LOIS_ENERGY, down to LOIS_MIN_POWER at
+// one shot left, flippers dead at zero.
+
+static void loisPower(void) {
+    if ( loisEnergy > 0 ) {
+        float f = (float)(loisEnergy - 1) / (LOIS_ENERGY - 1);
+        flippersPower( LOIS_MIN_POWER + (1.0f - LOIS_MIN_POWER) * f );
+        flippersEnable( true );
+    } else {
+        flippersEnable( false );
+    }
+}
+
+//////////////////////////////////////////////////////////////////////////
+// brian: quick draw
+
+// lights and flippers out, wait for the ball to come down to the shooter lane
+static void brianStandoff(void) {
+    brianState = BRIAN_WAIT_DRAIN;
+    cancelTimer( MODE_TMR );
+    clearColumns();
+    flippersEnable( false );
+    gpioWrite( LAMP_PLAYFIELD, LAMP_OFF );
+}
+
+// the ball is in the shooter lane: pick the target, start the countdown
+static void brianCountdown(void) {
+    ballIsLoading = true;
+    cancelTimer( GAME_TMR );
+    brianState = BRIAN_COUNTDOWN;
+    brianColumn = rand() % SHOT_QTY;
+    printf("brian: target %s\n", shots[brianColumn].name);
+    setTimer( MODE_TMR, BRIAN_FLASH_MS, 0 );
+}
+
+//////////////////////////////////////////////////////////////////////////
 // modes
 
 static const char* modeName(gameMode m) {
@@ -205,6 +255,11 @@ static void modeBegin(gameMode m) {
     cancelTimer( MODE_TMR );
     clearColumns();
 
+    // lights on and full strength flippers, unless lois or brian say otherwise
+    gpioWrite( LAMP_PLAYFIELD, LAMP_ON );
+    flippersPower( 1.0f );
+    flippersEnable( true );
+
     static const char *titles[] = {
         [MODE_PETER] = "Peter", [MODE_MEG] = "Meg",     [MODE_LOIS] = "Lois",
         [MODE_CHRIS] = "Chris", [MODE_BRIAN] = "Brian",
@@ -212,11 +267,13 @@ static void modeBegin(gameMode m) {
     if ( mode != MODE_START && titles[mode] ) {
         displayMessage( titles[mode] );
     }
+    soundMode( mode ); // "peter. you've got 30 seconds", ... (start mode prompts from its timer)
 
     // chris has his theme, peter's 30 s timer gets the timed event music,
-    // everything else the main theme
+    // brian's quick draw the old west song, everything else the main theme
     soundMusic( mode == MODE_CHRIS ? sound_music_chris :
-                mode == MODE_PETER ? sound_music_peter : sound_music_game );
+                mode == MODE_PETER ? sound_music_peter :
+                mode == MODE_BRIAN ? sound_music_brian : sound_music_game );
 
     switch ( mode ) {
         case MODE_START:
@@ -231,14 +288,34 @@ static void modeBegin(gameMode m) {
             drawColumns();
             setTimer( MODE_TMR, CHRIS_COLUMN_MS, 0 );
             break;
+        case MODE_LOIS:
+            loisEnergy = LOIS_ENERGY;
+            loisPower();
+            break;
+        case MODE_BRIAN:
+            brianStandoff();
+            break;
         default:
             break;
     }
 }
 
+// start mode cycle (of START_CYCLE_MS) of the next "start a mode"
+static uint16_t promptAt(uint16_t now) {
+    int ms = PROMPT_MIN_MS + rand() % ( PROMPT_MAX_MS - PROMPT_MIN_MS + 1 );
+    return now + ms / START_CYCLE_MS;
+}
+
 static void modeTimer(timerEvent id, uint16_t data) {
+    static uint16_t prompt;
     switch ( mode ) {
         case MODE_START:
+            if ( data == 0 ) {
+                prompt = promptAt( 0 );
+            } else if ( data >= prompt ) {
+                soundPlay( sound_prompt ); // a random one of the three
+                prompt = promptAt( data );
+            }
             // light each column in turn
             ledMatrixClear();
             shots[ data % SHOT_QTY ].draw( fullColumn( data % SHOT_QTY ) );
@@ -261,6 +338,34 @@ static void modeTimer(timerEvent id, uint16_t data) {
             lit[ chrisColumn ] = fullColumn( chrisColumn );
             drawColumns();
             break; }
+
+        case MODE_BRIAN:
+            if ( brianState == BRIAN_COUNTDOWN ) {
+                // flash on at 0, 2, 4. the third one stays on: draw!
+                if ( data & 1 ) {
+                    clearColumns();
+                } else {
+                    lit[ brianColumn ] = fullColumn( brianColumn );
+                    drawColumns();
+                }
+                if ( data < 4 ) {
+                    setTimer( MODE_TMR, BRIAN_FLASH_MS, data + 1 );
+                } else {
+                    printf("brian: draw\n");
+                    brianState = BRIAN_DRAW;
+                    displayMessage( "Draw!" );
+                    gpioWrite( LAMP_PLAYFIELD, LAMP_ON );
+                    flippersEnable( true );
+                    launch();
+                    setTimer( MODE_TMR, BRIAN_DRAW_MS, 0 );
+                }
+            } else if ( brianState == BRIAN_DRAW ) {
+                printf("brian: too slow\n");
+                modeBegin( MODE_START ); // ball stays in play
+            } else {
+                cancelTimer( MODE_TMR );
+            }
+            break;
 
         default:
             cancelTimer( MODE_TMR );
@@ -308,7 +413,8 @@ static void shot(shot_t s) {
     switch ( mode ) {
         case MODE_START:
             increaseScore( SCORE_HIT );
-            soundPlay( shots[s].sound );
+            // modeBegin announces the mode. the character's line would talk
+            // over it, so it isn't played here.
             modeBegin( shots[s].mode );
             break;
 
@@ -355,8 +461,53 @@ static void shot(shot_t s) {
             }
             break;
 
-        case MODE_LOIS:   // TODO flipper energy
-        case MODE_BRIAN:  // TODO quick draw
+        case MODE_LOIS:
+            // collect the family like meg, but every shot costs flipper
+            // energy. the whole family recharges the flippers.
+            if ( loisEnergy == 0 ) {
+                increaseScore( SCORE_HIT ); // flippers are dead, ball's on its way down
+                break;
+            }
+            if ( lit[s] != fullColumn(s) ) {
+                lit[s] = fullColumn(s);
+                callout();
+                increaseScore( SCORE_COLUMN );
+                drawColumns();
+            } else {
+                increaseScore( SCORE_HIT );
+            }
+            if ( allColumnsFull() ) {
+                printf("lois: whole family, flippers recharged\n");
+                displayAnimation( ANIM_MONKEY, 1 );
+                increaseScore( SCORE_ALL_FAMILY );
+                clearColumns();
+                lampsBlink( shots[s].blink );
+                loisEnergy = LOIS_ENERGY;
+            } else {
+                loisEnergy--;
+                printf("lois: energy %d\n", loisEnergy);
+                if ( loisEnergy == 0 ) {
+                    displayMessage( "No power" );
+                    soundPlay( shots[s].sound );
+                }
+            }
+            loisPower();
+            break;
+
+        case MODE_BRIAN:
+            if ( brianState == BRIAN_DRAW && s == brianColumn ) {
+                // got him. another standoff once the ball comes back down
+                printf("brian: quick draw hit\n");
+                displayAnimation( ANIM_GUN2, 1 );
+                soundPlay( shots[s].sound );
+                increaseScore( SCORE_QUICK_DRAW );
+                lampsBlink( shots[s].blink );
+                brianStandoff();
+            } else {
+                increaseScore( SCORE_HIT );
+            }
+            break;
+
         default:
             regularShot( s, true );
             if ( lit[s] == fullColumn(s) ) {
@@ -483,10 +634,14 @@ static void nextBall(bool drained) {
 
 static void drain(void) {
     printf("drain (%s mode)\n", modeName(mode));
-    if ( mode == MODE_PETER ) {
-        // peter mode: drains auto plunge, the ball isn't lost
+    if ( mode == MODE_PETER || ( mode == MODE_LOIS && loisEnergy > 0 ) ) {
+        // peter mode, and lois while the flippers have power: drains auto
+        // plunge, the ball isn't lost
         soundPlay( sound_shoot_again );
         setTimer( GAME_TMR, 10, GAME_BALL_AGAIN );
+    } else if ( mode == MODE_BRIAN && brianState == BRIAN_WAIT_DRAIN ) {
+        // brian: the dead flippers let it down to the shooter lane on purpose
+        brianCountdown();
     } else {
         // every other mode ends when the ball drains
         nextBall( true );
@@ -523,7 +678,9 @@ void gameSwitch(int gpio, bool closed) {
     switch ( gpio ) {
         case SWITCH_START:
             // launch from the shooter lane, unless a launch is already underway
-            if ( closed && ballIsLoading && !isActiveTimer( GAME_TMR ) ) {
+            // (not during brian's countdown, the "draw" launches)
+            if ( closed && ballIsLoading && !isActiveTimer( GAME_TMR ) &&
+                 !( mode == MODE_BRIAN && brianState == BRIAN_COUNTDOWN ) ) {
                 launch();
             }
             break;

@@ -92,6 +92,15 @@
     int i2cWriteDevice(unsigned handle, char *buf, unsigned count);
     int i2cOpen(unsigned i2cBus, unsigned i2cAddr, unsigned i2cFlags);
 
+    #if defined( ADC_VBUS )
+    float coilSupplyVolts(void); // switched vbus, the coil supply (custom board)
+    #endif
+    #if defined( PD_SDA )
+    // these two time out instead of hanging on a stuck bus
+    int i2cReadI2CBlockData(unsigned handle, unsigned i2cReg, char *buf, unsigned count); // bytes read, < 0 error
+    int i2cWriteI2CBlockData(unsigned handle, unsigned i2cReg, char *buf, unsigned count); // 0 ok, < 0 error
+    #endif
+
 #endif
 
 #endif // _PORTABLE_H_

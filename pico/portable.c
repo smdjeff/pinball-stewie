@@ -15,6 +15,9 @@
 #include "hardware/watchdog.h"
 
 #include "../portable.h"
+#if defined( ADC_VBUS )
+#include "hardware/adc.h"
+#endif
 
 // portability layer, making the raspberrypi pico fit the pigpio api from regular pi
 
@@ -235,6 +238,27 @@ int gpioGetPWMfrequency(unsigned gpio) {
     return (int)( ( (uint64_t)clock_get_hz( clk_sys ) * 16 ) / ( (uint64_t)div16 * (PWM_WRAP + 1) ) );
 }
 
+#if defined( ADC_VBUS )
+// switched vbus through a 100k / 12k divider, 12 bit adc on a 3.3 V reference.
+// not pigpio, the custom board only (see portable.h)
+#define VBUS_DIVIDER ( (100.0f + 12.0f) / 12.0f )
+
+float coilSupplyVolts(void) {
+    static bool ready = false;
+    if ( !ready ) {
+        adc_init();
+        adc_gpio_init( ADC_VBUS );
+        ready = true;
+    }
+    adc_select_input( ADC_VBUS - ADC_BASE_PIN );
+    uint32_t sum = 0;
+    for (int i=0; i<8; i++) {
+        sum += adc_read();
+    }
+    return ( sum / 8.0f ) * ( 3.3f / 4096.0f ) * VBUS_DIVIDER;
+}
+#endif
+
 int gpioCfgClock(unsigned micros, unsigned peripheral, unsigned source) {
     return 0;
 }
@@ -263,6 +287,36 @@ int i2cWriteDevice(unsigned handle, char *data, unsigned len) {
     i2c_write_blocking( h->instance, h->address, data, len, false/*nostop*/ );
     return 0; 
 }
+
+#if defined( PD_SDA )
+// used while the coils are armed, so never block on a stuck bus
+#define I2C_TIMEOUT_US 3000
+
+int i2cReadI2CBlockData(unsigned handle, unsigned i2cReg, char *buf, unsigned count) {
+    if ( !handle || !buf || !count ) {
+      return -1;
+    }
+    handle_t *h = (handle_t*)handle;
+    uint8_t reg = i2cReg;
+    if ( i2c_write_timeout_us( h->instance, h->address, &reg, 1, true/*nostop*/, I2C_TIMEOUT_US ) != 1 ) {
+      return -1;
+    }
+    int n = i2c_read_timeout_us( h->instance, h->address, (uint8_t*)buf, count, false/*nostop*/, I2C_TIMEOUT_US );
+    return ( n == (int)count ) ? n : -1;
+}
+
+int i2cWriteI2CBlockData(unsigned handle, unsigned i2cReg, char *buf, unsigned count) {
+    uint8_t data[ 33 ]; // register + pigpio's 32 byte limit
+    if ( !handle || !buf || !count || count > 32 ) {
+      return -1;
+    }
+    handle_t *h = (handle_t*)handle;
+    data[0] = i2cReg;
+    memcpy( data + 1, buf, count );
+    int n = i2c_write_timeout_us( h->instance, h->address, data, count + 1, false/*nostop*/, I2C_TIMEOUT_US );
+    return ( n == (int)count + 1 ) ? 0 : -1;
+}
+#endif
 
 int i2cOpen(unsigned bus, unsigned address, unsigned flags) { 
     static handle_t handles[4] = {0,};

@@ -31,7 +31,7 @@ pico_board_cmake_set(PICO_PLATFORM, rp2350)
 
 // --- LED --- (status led)
 #ifndef PICO_DEFAULT_LED_PIN
-#define PICO_DEFAULT_LED_PIN 33
+#define PICO_DEFAULT_LED_PIN 5
 #endif
 
 // --- I2C --- (pd controller)
@@ -39,10 +39,10 @@ pico_board_cmake_set(PICO_PLATFORM, rp2350)
 #define PICO_DEFAULT_I2C 0
 #endif
 #ifndef PICO_DEFAULT_I2C_SDA_PIN
-#define PICO_DEFAULT_I2C_SDA_PIN 36
+#define PICO_DEFAULT_I2C_SDA_PIN 8
 #endif
 #ifndef PICO_DEFAULT_I2C_SCL_PIN
-#define PICO_DEFAULT_I2C_SCL_PIN 37
+#define PICO_DEFAULT_I2C_SCL_PIN 9
 #endif
 
 // --- FLASH --- 2 MB inside the rp2354b

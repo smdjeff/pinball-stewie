@@ -17,11 +17,11 @@ static const char *soundName(sound_t sound) {
     [sound_boot] = "boot", [sound_start] = "start", [sound_launch] = "launch",
     [sound_hit] = "hit", [sound_game_over] = "game_over", [sound_drain] = "drain",
     [sound_brian] = "brian", [sound_meg] = "meg", [sound_peter] = "peter",
-    [sound_lois] = "lois", [sound_chris] = "chris", [sound_to_go] = "to_go",
+    [sound_lois] = "lois", [sound_chris] = "chris", [sound_to_go] = "to_go", [sound_mode] = "mode", [sound_prompt] = "prompt",
     [sound_jackpot] = "jackpot", [sound_complete] = "complete",
     [sound_shoot_again] = "shoot_again", [sound_idle] = "idle",
     [sound_music_game] = "music_game", [sound_music_chris] = "music_chris",
-    [sound_music_peter] = "music_peter",
+    [sound_music_peter] = "music_peter", [sound_music_brian] = "music_brian",
   };
   return ( sound < sound_qty && names[sound] ) ? names[sound] : "?";
 }
@@ -69,6 +69,17 @@ void soundCount(int n) {
   audioPlay( sound_to_go, c->adpcm, c->count, false );
 }
 
+void soundMode(int m) {
+  // the mode clips are in gameMode order, from MODE_PETER (1)
+  const sound_group_t *g = &sound_groups[ sound_mode ];
+  if ( m < 1 || m > (int)g->count ) {
+    return;
+  }
+  const sound_clip_t *c = &g->clips[ m - 1 ];
+  printf("sound mode: %s\n", c->name);
+  audioPlay( sound_mode, c->adpcm, c->count, false );
+}
+
 void soundMusic(sound_t music) {
   const sound_clip_t *c = pick( music );
   if ( !c ) {
@@ -106,6 +117,10 @@ void soundPlay(sound_t sound) {
 
 void soundCount(int n) {
   printf("sound %d to go\n", n);
+}
+
+void soundMode(int m) {
+  printf("sound mode %d\n", m);
 }
 
 void soundMusic(sound_t m) {

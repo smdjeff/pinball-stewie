@@ -1,8 +1,11 @@
-; i2s output for the adafruit speaker bonnet (max98357, 16 bit, 32 bclk/frame)
+; i2s output for max98357 amps (16 bit, 32 bclk/frame): the adafruit speaker
+; bonnet on the pico build, two max98357a on the custom board.
 ;
-; the adapter puts the bonnet's pins on non-consecutive pico pins (bclk GP28,
-; lrclk GP13, din GP15), so the usual 2 pin side-set (bclk+lrclk) can't be
-; used. bclk is the side-set, din is the out pin, lrclk is the set pin.
+; on the pico build the adapter puts the bonnet's pins on non-consecutive pico
+; pins (bclk GP28, lrclk GP13, din GP15), so the usual 2 pin side-set
+; (bclk+lrclk) can't be used. bclk is the side-set, din is the out pin, lrclk
+; is the set pin. each is configured on its own, so this also works on the
+; custom board (bclk GP28, lrclk GP29, din GP30).
 ;
 ; each bit is 4 cycles: 2 with bclk low (data changes), 2 high (amp samples).
 ; lrclk changes in the low half of the previous word's lsb, one cycle after

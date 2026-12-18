@@ -18,6 +18,8 @@ typedef enum {
     sound_lois,
     sound_chris,
     sound_to_go,        // "1 to go" .. "5 to go", see soundCount()
+    sound_mode,         // mode announcements, see soundMode()
+    sound_prompt,       // "start a mode", repeated while waiting for a shot
     sound_jackpot,
     sound_complete,     // completion music, with the jackpot
     sound_shoot_again,
@@ -26,6 +28,7 @@ typedef enum {
     sound_music_game,
     sound_music_chris,
     sound_music_peter,
+    sound_music_brian,  // old west song, brian's quick draw
     sound_qty
 } sound_t;
 
@@ -33,6 +36,8 @@ void soundInit(void);
 void soundPlay(sound_t sound);
 // "n to go" callout, 1..5
 void soundCount(int n);
+// announce a mode starting, a gameMode from MODE_PETER on
+void soundMode(int m);
 // loop a music track under the other sounds. asking for the track that's
 // already playing leaves it alone, so it doesn't restart.
 void soundMusic(sound_t music);

@@ -78,7 +78,7 @@ The speaker bonnet keeps its Pi Zero pins (BCM18/19/21). To make room on its own
 ## Building
 
 ### Pi Pico (primary target)
-Requires the [Pico SDK](https://github.com/raspberrypi/pico-sdk), plus `python3` and `ffmpeg` to build the sounds. The sound files aren't in git, fetch them first with [`sounds/download.sh`](sounds/download.sh); without them the firmware still builds, just silent.
+Requires the [Pico SDK](https://github.com/raspberrypi/pico-sdk), plus `python3` and macOS's built-in `afconvert` to build the sounds. The sound files aren't in git, fetch them first with [`sounds/download.sh`](sounds/download.sh); without them the firmware still builds, just silent. `Old west music.wav` (Brian mode) isn't in that download: it's a western track cut to 40 s, 24 kHz mono, and goes in `sounds/` with the rest.
 
 ```
 export PICO_SDK_PATH=/path/to/pico-sdk
@@ -125,7 +125,7 @@ The game layer follows [Cabin Fever](https://github.com/smdjeff/pinball-cabin-fe
 ### Sound
 * [`pico/i2s.pio`](pico/i2s.pio) I2S for the speaker bonnet. The adapter puts its three pins on non-consecutive Pico pins, so BCLK is the side-set, DIN the out pin and LRCLK the set pin.
 * [`pico/audio.c`](pico/audio.c) a small mixer, 16 kHz mono on both channels. Two DMA channels ping-pong over 8 ms buffers into the PIO, and the DMA interrupt mixes up to 5 voices (one is the music loop) into the buffer that just finished. A new clip replaces one still playing from the same group, so two hits don't stack, but a hit plays over the launch.
-* [`tools/mksounds.py`](tools/mksounds.py) runs at build time: resamples the wavs (24 kHz, which the MAX98357 doesn't support) to 16 kHz with ffmpeg and compresses them to IMA ADPCM, 4:1, so they fit in flash with the firmware (about 1.6 of 2 MB). Which clips go with which sound, and their volume, is the `GROUPS` table at the top.
+* [`tools/mksounds.py`](tools/mksounds.py) runs at build time: resamples the wavs (24 kHz, which the MAX98357 doesn't support) to 16 kHz with `afconvert` and compresses them to IMA ADPCM, 4:1, so they fit in flash with the firmware (about 1.86 of 2 MB with the old west song). Which clips go with which sound, and their volume, is the `GROUPS` table at the top.
 * [`sounds.c`](sounds.c) `soundPlay()` picks a random clip from the group, `soundCount()` the "n to go" callouts, `soundMusic()` loops a track and leaves it alone if it's already on.
 
 ## Legacy: Raspberry Pi Zero W
@@ -139,7 +139,7 @@ Start plays a multiball callout and the main theme loops under the game. Launche
 ### Attract mode
 All 22 playfield lamps are strobbed in various *attractive* sequences. Like Cabin Fever, a flipper press gets a random line (Stewie, or Quagmire's giggety), unless the flippers were pressed in the last minute.
 
-Implemented: start, Peter, Meg and Chris. Lois and Brian modes are still regular play (each hit lights the next lamp in the column) until flipper power control and the quick draw are written.
+Implemented: start, Peter, Meg, Lois, Chris and Brian.
 
 ### Start mode
 At the start of each ball each shot is lit in sequence. Which ever is hit selects the play mode.
@@ -154,7 +154,7 @@ Shoot each family member (hit each column once), with "n to go" callouts and a j
 
 ### Lois mode
 
-Flipper energy, inspired by King Pin. Collect every family member. Flipper power decreases with each shot. Draining results in auto plunger, mode is ended by zero flip power.
+Flipper energy, inspired by King Pin. Collect every family member. Flipper power decreases with each shot. Draining results in auto plunger, mode is ended by zero flip power. The flippers start with 8 shots of energy. Each shot lowers the pull-in PWM duty, from full down to 40% on the last shot (`LOIS_ENERGY`, `LOIS_MIN_POWER` in [`game.c`](game.c), still to be tuned on the bench). At zero the flippers go dead, and the drain that follows loses the ball. Collecting the whole family scores the jackpot and recharges the flippers.
 
 ### Chris mode
 
@@ -162,7 +162,7 @@ Chris' theme music plays. Shoot the monkey. A whole column is randomly lit if it
 
 ### Brian mode
 
-Quick Draw, inspired by Cactus Canyon. Lights and flippers are out. Ball centers in trough. Old west song plays. A whole column is randomly lit, on the third lights on and "draw". Points are awarded if it's hit within 5 seconds. Otherwise back to start mode.
+Quick Draw, inspired by Cactus Canyon. Lights and flippers are out. Ball centers in trough. Old west song plays. A whole column is randomly lit, on the third lights on and "draw". Points are awarded if it's hit within 5 seconds. Otherwise back to start mode. In the firmware the dead flippers let the ball drain to the shooter lane, which starts the countdown: the target column flashes three times (`BRIAN_FLASH_MS`), and on the third the lights and flippers come back, the display says "Draw!" and the ball auto-launches. A hit within `BRIAN_DRAW_MS` scores 500 and sets up another standoff. The old west song loops through the whole mode (`Old west music.wav`, a 40 s cut of a western track, not part of the Family Guy sound set).
 
 
 

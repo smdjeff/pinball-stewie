@@ -1,0 +1,25 @@
+; lamp matrix scan for the custom board: 8 data lines (D0-D7, the out pins)
+; and the shift register clock (the side-set), latched on the clock's rising
+; edge. same waveform as the software version in stewie-lamps.c, but clocked
+; out by the pio and fed by dma, so no cpu or main loop timing is involved.
+;
+; each 32 bit fifo word is one row: 4 bytes, lsb first (row select, c_2, c_1,
+; c_0). while the clock is low, or d7 is high, the lamps are blanked; after
+; the last byte (d7 low) the clock stays high, so the selected row is lit for
+; the dwell.
+;
+; cycles per row: 1 + 4 * 4 + 1 + 32 * 16 = 530, so the clock divider sets
+; the row time. y must be preloaded with 31.
+
+.program lamp_matrix
+.side_set 1
+
+.wrap_target
+    set x, 3            side 1
+byte:
+    out pins, 8         side 0 [1]  ; data changes with the clock low (blanked)
+    jmp x-- byte        side 1 [1]  ; rising edge latches the byte
+    mov x, y            side 1
+dwell:
+    jmp x-- dwell       side 1 [15] ; row lit (delay max 15 with side-set)
+.wrap

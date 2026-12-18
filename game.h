@@ -30,9 +30,9 @@ typedef enum {
     MODE_START,          // shots lit in sequence, the shot hit picks the mode
     MODE_PETER,          // 30 s to light all 22 lamps, drains auto plunge
     MODE_MEG,            // hit each family member once, ends at drain
-    MODE_LOIS,           // TODO flipper energy. regular play for now
+    MODE_LOIS,           // flipper energy: each shot weakens the flippers, ends at zero
     MODE_CHRIS,          // shoot the lit (random) column for double points
-    MODE_BRIAN,          // TODO quick draw. regular play for now
+    MODE_BRIAN,          // quick draw: shoot the flashed column within 5 s of "draw"
 } gameMode;
 
 #endif // _GAME_H_

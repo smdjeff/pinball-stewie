@@ -34,12 +34,22 @@ add_executable(${PROJECT_NAME}
     game.c
     lamps.c
     sounds.c
-    mcp23017.c
     is31fl3731.c
     stewie-lamps.c
     switches.c
     timers.c
 )
+
+# the pico build drives the lamp matrix data through an mcp23017, the custom
+# board has it on gpio (see stewie-lamps.c, pico/matrix.c)
+if(STEWIE_BOARD STREQUAL "pico")
+    target_sources(${PROJECT_NAME} PRIVATE mcp23017.c)
+else()
+    # the custom board scans the lamp matrix with a pio state machine and dma
+    target_sources(${PROJECT_NAME} PRIVATE pico/matrix.c pd.c)
+    target_link_libraries(${PROJECT_NAME} hardware_adc) # vbus, flipper pwm scaling
+    pico_generate_pio_header(${PROJECT_NAME} ${CMAKE_CURRENT_LIST_DIR}/pico/matrix.pio)
+endif()
 
 # sound clips: resampled from sounds/*.wav (not in git) into flash
 set(SOUND_CLIPS_C ${CMAKE_CURRENT_BINARY_DIR}/sound_clips.c)

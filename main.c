@@ -16,6 +16,9 @@
 #include "sounds.h" 
 #include "game.h"
 #include "timers.h"
+#if defined( COIL_ENABLE )
+#include "pd.h"
+#endif
     
 
 volatile bool killed = false;
@@ -33,19 +36,8 @@ int main(int argc, char *argv[]) {
 
     gpioInitialise();
 
-    // TODO custom board (hardware/stewie-board): USB-C PD before any coil.
-    // The STUSB4500 negotiates on its own from its NVM, and its factory
-    // defaults don't ask for 20 V at the current the coils need. At boot:
-    //   1. read the STUSB4500 NVM over I2C (SCL GPIO37, SDA GPIO36)
-    //   2. if the sink PDOs aren't 20 V / 5 A with a 5 V fallback, program
-    //      them and trigger a renegotiation (soft reset)
-    //   3. wait for POWER_OK3 (GPIO32) and read back the negotiated contract
-    //   4. only then raise the coil enable (GPIO34); on a 5 V or 15 V contract
-    //      run lamps, display and sound but keep the coils off
-    // Needs a 5 A e-marked cable for 20 V / 5 A. Notes: docs/custom-board.md.
 #if defined( COIL_ENABLE )
-    gpioSetMode( COIL_ENABLE, PI_OUTPUT );
-    gpioWrite( COIL_ENABLE, 0 );   // coils disarmed until the pd check exists
+    pdInit();   // custom board: usb-c pd, arms the coils once there's 20 V
 #endif
     ledMatrixInit();
     flippersInit();
@@ -54,6 +46,12 @@ int main(int argc, char *argv[]) {
     displayInit();
     soundInit();
     gameInit();
+#if defined( COIL_ENABLE )
+    // the charger is on the usb port, so the display is the only way to tell
+    if ( !pdCoilsArmed() ) {
+        displayMessage( "No 20V" );
+    }
+#endif
 
     // unsigned int seed;
     // getrandom( &seed, sizeof(seed), 0 );
@@ -65,6 +63,9 @@ int main(int argc, char *argv[]) {
     // matrix refresh) happens in timer/interrupt context. game logic runs here.
     while ( !killed ) {
         usleep(1);
+#if defined( COIL_ENABLE )
+        pdDrive();          // drops the coil enable if the 20 V goes away
+#endif
         deferredTimers();   // portable.h hardware timer callbacks
         switchesDrive();    // queued playfield switch changes -> game
         driveTimers();      // game event timers
@@ -73,6 +74,9 @@ int main(int argc, char *argv[]) {
 
     //// stop
     printf("killing...\n");
+#if defined( COIL_ENABLE )
+    pdStop();
+#endif
     gameStop();
     for (int i=0;i<10;i++ ) {
        gpioCancelTimer( i );

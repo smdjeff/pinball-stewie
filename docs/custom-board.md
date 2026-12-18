@@ -48,7 +48,7 @@ RP2350B                                          ├──► buck 5 V ──►
 Plain USB-C is 5 V, which can't pulse a pinball coil. The board is a **USB-PD EPR sink** that negotiates **28 V at 5 A = 140 W**.
 
 * **Source**: a 140 W GaN charger (28 V / 5 A EPR) plus a **5 A e-marked EPR cable**. 140 W chargers also offer 20 V / 5 A (100 W), 15 V, 9 V and 5 V, so the board can fall back (see below). Chargers of 65 W or less, and any non-EPR cable, can't run it.
-* **Sink controller must support PD 3.1 EPR.** STUSB4500 and CH224K are SPR-only (20 V max) and are out. Candidates to check against their datasheets before choosing: AP33772S, CH224Q. Needs: request 28 V with 20 V then 5 V fallback, I2C readback of the negotiated contract, and a gate driver for a VBUS disconnect switch.
+* **Sink controller must support PD 3.1 EPR.** The draft board uses ST's **STUSB4531** (PD 3.2, EPR through the MCU in hybrid mode, see `hardware/stewie-board/`). STUSB4500 and CH224K are SPR-only (20 V max) and are out. Candidates to check against their datasheets before choosing: AP33772S, CH224Q. Needs: request 28 V with 20 V then 5 V fallback, I2C readback of the negotiated contract, and a gate driver for a VBUS disconnect switch.
 * **VBUS disconnect switch (required)**: USB limits the capacitance a device may present at 5 V before negotiation, and even a few hundred uF bank would trip the charger on plug-in. The PD controller closes a back-to-back P-FET (or load switch with slew control) only after the 28 V contract, and the bulk caps sit behind it.
 * **Coils**: left flipper, right flipper and shooter are the same part (27-950, 090-5046-01-ND), **20 V DC**, about 3.1-3.6 A peak each (roughly 5.5-6.5 ohm). At 28 V they are over-voltaged, so **every coil must be PWM'd at an effective 20 V**: duty = 20 / VBUS (71% at 28 V, 100% at 20 V). Firmware reads VBUS from the ADC (GPIO 40) and scales, so the 28 V, 20 V and 15 V contracts all work. Use a PWM frequency above audible (20 kHz or more) so the coil current ripple stays small.
 
@@ -75,7 +75,7 @@ At 28 V the budget is 140 W. Coil power at the effective 20 V:
 * One flipper fits easily. Both flippers at once (up to 145 W + about 5 W for logic) are at or above 140 W, which is 5 A on the cable. So still **stagger the left, right and shooter pull-ins by a few ms** and keep pull-in as short as the flipper allows (200 ms is `SOLENOID_ON_MS` in [`flippers.c`](../flippers.c); measure what's needed). Both flippers + shooter never fires together in play.
 * On the 20 V / 5 A fallback (100 W) only one coil can pull in at a time; firmware serializes them. On a 15 V or 9 V contract, disable the coils (too weak).
 * 2 x 220 uF 50 V low-ESR polymer behind the disconnect switch, plus the 10 uF ceramics. Their real job is the PWM hold current: each held flipper draws ~3 A pulses at the PWM frequency, about I*D*(1-D)/(f*dV) = 75 uF per coil at 20 kHz for 0.5 V ripple (190 uF at today's 8 kHz), and ~1.5 A RMS ripple each, so the ripple current rating matters more than the capacitance. A bigger bank also makes the VBUS switch's inrush worse. Capacitors cannot cover a sustained shortfall (the deficit over 200 ms is hundreds of thousands of uF); stagger and current limit do.
-* **Hold duty**: the firmware holds at 80% PWM (`SOLENOID_HOLD 0.80`). If the coil is ~6 ohm that is about 53 W per held flipper continuously, which exceeds the supply with both held and overheats the coils. Hold current in real machines is a fraction of pull-in. Plan on 20-35% of the effective 20 V, tuned by measuring coil current and temperature.
+* **Hold duty**: the firmware holds at 30% PWM on this board (`SOLENOID_HOLD` in `flippers.c`), a starting point. The Pico build holds at 80%: if the coil is ~6 ohm that would be about 53 W per held flipper continuously, which exceeds the supply with both held and overheats the coils. Hold current in real machines is a fraction of pull-in. Plan on 20-35% of the effective 20 V, tuned by measuring coil current and temperature.
 
 ### Ratings at 28 V
 
@@ -126,7 +126,8 @@ Contiguous groups, peripheral-friendly (I2C0 SDA/SCL on n%4 = 0/1, I2C1 on n%4 =
 | 34 | coil ENABLE out (gates the AND gates on each coil FET) |
 | 35 | over-current latch status in (clear via ENABLE low) |
 | 36-37 | I2C0 SDA/SCL, PD controller config/readback |
-| 38-39 | spare |
+| 38 | PD controller ALERT (STUSB4531) |
+| 39 | spare |
 | 40 | ADC: VBUS sense |
 | 41 | ADC: coil current sense |
 | 42-47 | spare (ADC-capable) |
@@ -144,10 +145,10 @@ About a dozen spare after this, enough for a tilt switch, a second display, or m
 ## Open questions
 
 1. **Coils**: settled, 20 V and about 3.6 A peak each. Remaining: how long the flipper actually needs full current to pull in, and the lowest hold duty that still holds the ball. Both come from bench measurement and set how far the budget shrinks.
-2. **Lamp supply**: settled, 5 V. Check the 5 V buck (AP63205, 2 A) covers the lamps, the lamp matrix and both MAX98357A at full volume.
+2. **Lamp supply**: settled, 5 V. Check the 5 V buck (LMR51420, 2 A) covers the lamps, the lamp matrix and both MAX98357A at full volume.
 3. **Connectors**: keep the old Pi Zero harness working (a 2x20 header footprint wired to the same pins), or move to JST/screw terminals and rewire?
 4. **Form factor**: any size or mounting constraints inside the cabinet?
 
 ## Schematic
 
-Draft in [`hardware/stewie-board/`](../hardware/stewie-board/README.md). The MCP23017 is gone: the lamp matrix data is GPIO 2-9 and the clock GPIO 10. Audio is two MAX98357A (left/right) with a speaker terminal each.
+Draft in [`hardware/stewie-board/`](../hardware/stewie-board/README.md). The MCP23017 is gone: the lamp matrix data is GPIO 2-9 and the clock GPIO 10. Audio is two MAX98357A (left/right); both speakers come out on the J16 Molex header.
